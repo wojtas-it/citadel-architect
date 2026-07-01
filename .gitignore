@@ -1,0 +1,65 @@
+# Unity generated
+/[Ll]ibrary/
+# Zagnieżdżone Library/ (np. "Setup Guide In-Editor Tutorial/Library/" — Unity cache, 64MB ArtifactDB)
+[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emory[Cc]aptures/
+/[Rr]ecordings/
+
+# Asset meta data
+sysinfo.txt
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Unity3D generated files
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Crashlytics generated file
+crashlytics-build.properties
+
+# Packed Addressables
+/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+
+# Temporary auto-generated Android Assets
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Visual Studio
+.vs/
+.vsconfig
+
+# JetBrains Rider
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# GSD planning artifacts kept in repo (do NOT ignore .planning/)
+
+# Claude Code (worktrees agentów, lokalne ustawienia) — nie pushować
+.claude/
+
+# Unity auto-recovery + upgrade log — śmieci lokalne
+/[Aa]ssets/_[Rr]ecovery/
+UpgradeLog.htm

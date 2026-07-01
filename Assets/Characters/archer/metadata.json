@@ -1,0 +1,145 @@
+{
+  "group_id": null,
+  "states": [
+    {
+      "character": {
+        "id": "7e50fd65-19d1-4c1c-adeb-06efb3acee41",
+        "name": "  A hostile bandit archer. Dark red hooded cloak over leather armor, wooden bow held in front,   quiver of arrows on back, dark brown trousers and boots, face mostly hidden by hood.   Pixel art, low top-down view, clean bold outlines, vibrant colors, red as the dominant   accent color to read as an enemy unit.",
+        "prompt": "  A hostile bandit archer. Dark red hooded cloak over leather armor, wooden bow held in front,   quiver of arrows on back, dark brown trousers and boots, face mostly hidden by hood.   Pixel art, low top-down view, clean bold outlines, vibrant colors, red as the dominant   accent color to read as an enemy unit.",
+        "size": {
+          "width": 68,
+          "height": 68
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-06-10T07:03:44.884553+00:00"
+      },
+      "folder": "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove",
+      "frames": {
+        "rotations": {
+          "south": "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/rotations/south.png",
+          "south-east": "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/rotations/south-east.png",
+          "east": "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/rotations/east.png",
+          "north-east": "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/rotations/north-east.png",
+          "north": "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/rotations/north.png",
+          "north-west": "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/rotations/north-west.png",
+          "west": "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/rotations/west.png",
+          "south-west": "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/rotations/south-west.png"
+        },
+        "animations": {
+          "Walking": {
+            "south-west": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/south-west/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/south-west/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/south-west/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/south-west/frame_003.png"
+            ],
+            "north-west": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/north-west/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/north-west/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/north-west/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/north-west/frame_003.png"
+            ],
+            "north-east": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/north-east/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/north-east/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/north-east/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/north-east/frame_003.png"
+            ],
+            "south-east": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/south-east/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/south-east/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/south-east/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/south-east/frame_003.png"
+            ],
+            "east": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/east/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/east/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/east/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/east/frame_003.png"
+            ],
+            "south": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/south/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/south/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/south/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/south/frame_003.png"
+            ],
+            "north": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/north/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/north/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/north/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/north/frame_003.png"
+            ],
+            "west": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/west/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/west/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/west/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/Walking/west/frame_003.png"
+            ]
+          },
+          "shooting_with_a_bow": {
+            "east": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/east/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/east/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/east/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/east/frame_003.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/east/frame_004.png"
+            ],
+            "north-west": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/north-west/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/north-west/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/north-west/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/north-west/frame_003.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/north-west/frame_004.png"
+            ],
+            "south-west": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/south-west/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/south-west/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/south-west/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/south-west/frame_003.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/south-west/frame_004.png"
+            ],
+            "south-east": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/south-east/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/south-east/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/south-east/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/south-east/frame_003.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/south-east/frame_004.png"
+            ],
+            "west": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/west/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/west/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/west/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/west/frame_003.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/west/frame_004.png"
+            ],
+            "north-east": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/north-east/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/north-east/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/north-east/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/north-east/frame_003.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/north-east/frame_004.png"
+            ],
+            "north": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/north/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/north/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/north/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/north/frame_003.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/north/frame_004.png"
+            ],
+            "south": [
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/south/frame_000.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/south/frame_001.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/south/frame_002.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/south/frame_003.png",
+              "A_hostile_bandit_archer._Dark_red_hooded_cloak_ove/animations/shooting_with_a_bow/south/frame_004.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.0",
+  "export_date": "2026-06-10T07:29:43.623376"
+}

@@ -1,0 +1,129 @@
+{
+  "group_id": null,
+  "states": [
+    {
+      "character": {
+        "id": "fda8a492-14e3-4fdb-ad7d-54ab12b2758d",
+        "name": "Sprite sheet, character turns, multi-angle views from all sides. A medieval foot soldier defender. Crucially, he is actively holding a short sword in his right hand in EVERY single view, visible from every view. Blue tunic, darker blue cloak, leather chest armor with metal studs. Simple round shield on his left arm, steel helmet, brown trousers and boots. Pixel art, low top-down view, clean bold outlines, vibrant colors, blue dominant. The short sword must be drawn and clearly visible in his hand across all angles.",
+        "prompt": "Sprite sheet, character turns, multi-angle views from all sides. A medieval foot soldier defender. Crucially, he is actively holding a short sword in his right hand in EVERY single view, visible from every view. Blue tunic, darker blue cloak, leather chest armor with metal studs. Simple round shield on his left arm, steel helmet, brown trousers and boots. Pixel art, low top-down view, clean bold outlines, vibrant colors, blue dominant. The short sword must be drawn and clearly visible in his hand across all angles.",
+        "size": {
+          "width": 68,
+          "height": 68
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-06-10T05:44:28.031331+00:00"
+      },
+      "folder": "Sprite_sheet_character_turns_multi-angle_views_fro",
+      "frames": {
+        "rotations": {
+          "south": "Sprite_sheet_character_turns_multi-angle_views_fro/rotations/south.png",
+          "south-east": "Sprite_sheet_character_turns_multi-angle_views_fro/rotations/south-east.png",
+          "east": "Sprite_sheet_character_turns_multi-angle_views_fro/rotations/east.png",
+          "north-east": "Sprite_sheet_character_turns_multi-angle_views_fro/rotations/north-east.png",
+          "north": "Sprite_sheet_character_turns_multi-angle_views_fro/rotations/north.png",
+          "north-west": "Sprite_sheet_character_turns_multi-angle_views_fro/rotations/north-west.png",
+          "west": "Sprite_sheet_character_turns_multi-angle_views_fro/rotations/west.png",
+          "south-west": "Sprite_sheet_character_turns_multi-angle_views_fro/rotations/south-west.png"
+        },
+        "animations": {
+          "Lead_Jab": {
+            "north-east": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/north-east/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/north-east/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/north-east/frame_002.png"
+            ],
+            "south-east": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/south-east/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/south-east/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/south-east/frame_002.png"
+            ],
+            "north-west": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/north-west/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/north-west/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/north-west/frame_002.png"
+            ],
+            "south-west": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/south-west/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/south-west/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/south-west/frame_002.png"
+            ],
+            "west": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/west/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/west/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/west/frame_002.png"
+            ],
+            "south": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/south/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/south/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/south/frame_002.png"
+            ],
+            "east": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/east/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/east/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/east/frame_002.png"
+            ],
+            "north": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/north/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/north/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Lead_Jab/north/frame_002.png"
+            ]
+          },
+          "Walking": {
+            "south-west": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/south-west/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/south-west/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/south-west/frame_002.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/south-west/frame_003.png"
+            ],
+            "west": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/west/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/west/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/west/frame_002.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/west/frame_003.png"
+            ],
+            "north-east": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/north-east/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/north-east/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/north-east/frame_002.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/north-east/frame_003.png"
+            ],
+            "east": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/east/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/east/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/east/frame_002.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/east/frame_003.png"
+            ],
+            "south": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/south/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/south/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/south/frame_002.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/south/frame_003.png"
+            ],
+            "north": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/north/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/north/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/north/frame_002.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/north/frame_003.png"
+            ],
+            "north-west": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/north-west/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/north-west/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/north-west/frame_002.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/north-west/frame_003.png"
+            ],
+            "south-east": [
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/south-east/frame_000.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/south-east/frame_001.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/south-east/frame_002.png",
+              "Sprite_sheet_character_turns_multi-angle_views_fro/animations/Walking/south-east/frame_003.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.0",
+  "export_date": "2026-06-10T06:40:06.631210"
+}

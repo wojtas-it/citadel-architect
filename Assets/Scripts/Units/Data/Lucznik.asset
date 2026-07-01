@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43cf0eef3c4949ee9c2f2bf72bc56cf8, type: 3}
+  m_Name: Lucznik
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: "\u0141ucznik"
+  label: "\u0142ucznik"
+  maxHP: 20
+  damage: 5
+  attackInterval: 2
+  attackRange: 4
+  isRanged: 1
+  speed: 0.6
+  color: {r: 1, g: 0, b: 0, a: 1}
+  shape: 1
+  spriteOverride: {fileID: 0}

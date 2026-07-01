@@ -1,0 +1,129 @@
+{
+  "group_id": null,
+  "states": [
+    {
+      "character": {
+        "id": "20c6e687-cbf8-4081-9fe1-87fc761d85f4",
+        "name": "  A hulking hostile mercenary swordsman. Bulky build, heavy dark red and black armor with   metal plates, large two-handed sword held with both hands, (sword on every single side of view!) spiked shoulder pads, dark iron   helmet covering most of the face. Looks bigger and more menacing than a regular soldier.   Pixel art, low top-down view, clean bold outlines, vibrant colors, red/black as dominant   colors to read as a tough enemy unit.",
+        "prompt": "  A hulking hostile mercenary swordsman. Bulky build, heavy dark red and black armor with   metal plates, large two-handed sword held with both hands, (sword on every single side of view!) spiked shoulder pads, dark iron   helmet covering most of the face. Looks bigger and more menacing than a regular soldier.   Pixel art, low top-down view, clean bold outlines, vibrant colors, red/black as dominant   colors to read as a tough enemy unit.",
+        "size": {
+          "width": 68,
+          "height": 68
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-06-10T06:44:24.882141+00:00"
+      },
+      "folder": "A_hulking_hostile_mercenary_swordsman._Bulky_build",
+      "frames": {
+        "rotations": {
+          "south": "A_hulking_hostile_mercenary_swordsman._Bulky_build/rotations/south.png",
+          "south-east": "A_hulking_hostile_mercenary_swordsman._Bulky_build/rotations/south-east.png",
+          "east": "A_hulking_hostile_mercenary_swordsman._Bulky_build/rotations/east.png",
+          "north-east": "A_hulking_hostile_mercenary_swordsman._Bulky_build/rotations/north-east.png",
+          "north": "A_hulking_hostile_mercenary_swordsman._Bulky_build/rotations/north.png",
+          "north-west": "A_hulking_hostile_mercenary_swordsman._Bulky_build/rotations/north-west.png",
+          "west": "A_hulking_hostile_mercenary_swordsman._Bulky_build/rotations/west.png",
+          "south-west": "A_hulking_hostile_mercenary_swordsman._Bulky_build/rotations/south-west.png"
+        },
+        "animations": {
+          "Walking": {
+            "east": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/east/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/east/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/east/frame_002.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/east/frame_003.png"
+            ],
+            "south": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/south/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/south/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/south/frame_002.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/south/frame_003.png"
+            ],
+            "south-west": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/south-west/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/south-west/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/south-west/frame_002.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/south-west/frame_003.png"
+            ],
+            "west": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/west/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/west/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/west/frame_002.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/west/frame_003.png"
+            ],
+            "north-west": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/north-west/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/north-west/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/north-west/frame_002.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/north-west/frame_003.png"
+            ],
+            "north": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/north/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/north/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/north/frame_002.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/north/frame_003.png"
+            ],
+            "north-east": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/north-east/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/north-east/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/north-east/frame_002.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/north-east/frame_003.png"
+            ],
+            "south-east": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/south-east/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/south-east/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/south-east/frame_002.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Walking/south-east/frame_003.png"
+            ]
+          },
+          "Lead_Jab": {
+            "west": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/west/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/west/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/west/frame_002.png"
+            ],
+            "south-east": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/south-east/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/south-east/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/south-east/frame_002.png"
+            ],
+            "south": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/south/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/south/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/south/frame_002.png"
+            ],
+            "east": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/east/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/east/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/east/frame_002.png"
+            ],
+            "north-east": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/north-east/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/north-east/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/north-east/frame_002.png"
+            ],
+            "north-west": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/north-west/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/north-west/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/north-west/frame_002.png"
+            ],
+            "south-west": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/south-west/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/south-west/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/south-west/frame_002.png"
+            ],
+            "north": [
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/north/frame_000.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/north/frame_001.png",
+              "A_hulking_hostile_mercenary_swordsman._Bulky_build/animations/Lead_Jab/north/frame_002.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.0",
+  "export_date": "2026-06-10T06:56:18.932971"
+}
