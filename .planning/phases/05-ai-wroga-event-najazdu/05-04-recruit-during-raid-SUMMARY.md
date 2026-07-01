@@ -1,9 +1,0 @@
-# 05-04 — Recruit During Raid (immediate deploy)
-
-**Problem:** Warriors deployed to defend ONLY at raid start (`RaidEvent.DeployDefenders` in `OnStart`). A warrior recruited DURING an active raid stayed in the Koszary until the next raid.
-
-**Fix:** Refactored the per-warrior spawn body out of `DeployDefenders()` into a shared private helper `void SpawnOneDefender(WorkerSlots slots, CitadelTarget citadelTarget)` and added a public method `public void DeployOneFrom(WorkerSlots koszary)` to `RaidEvent`. `DeployOneFrom` is null-safe and no-ops for non-`Warrior` slots; it deploys EXACTLY ONE warrior using the same `FreeDeployCell` → `UnitSpawner.Spawn<Warrior>` → `SetSourceKoszary`/`SetHomeCell`/`RecomputeStats` + `WarriorAI.Configure(citadel, DEFAULT_WARRIOR_AGGRO_RADIUS, repathInterval)` path and tracks it in `deployedWarriors` so return/reconciliation/flag-cleanup still cover it. Both `DeployDefenders` (start-of-raid, all warriors) and `DeployOneFrom` (one mid-raid) now call the single `SpawnOneDefender` helper — no duplicated spawn logic. In `BuildingPanelController.OnRecruitClicked()`, after a successful `currentSlots.AssignOne()`, when `GameEventSystem.Instance.IsActive<RaidEvent>()` we fetch the active event via `GetActive<RaidEvent>()` and call `raid.DeployOneFrom(currentSlots)` (the field holding the selected Koszary's `WorkerSlots`). All existing RaidEvent behavior (start-deploy, return, reconciliation, flag cleanup, end detection) is preserved; mid-raid deploy reuses `FreeDeployCell` so units don't stack and the new warrior fights via its `WarriorAI` exactly like start-deployed ones.
-
-**Files edited:**
-- `Assets/Scripts/Events/RaidEvent.cs` — extracted `SpawnOneDefender`, added public `DeployOneFrom`.
-- `Assets/Scripts/UI/BuildingPanelController.cs` — `OnRecruitClicked` deploys the new warrior immediately if a raid is active.
