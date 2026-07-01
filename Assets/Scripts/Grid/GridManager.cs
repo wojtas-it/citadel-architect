@@ -86,7 +86,7 @@ public class GridManager : MonoBehaviour
         gridContainer.transform.parent = transform;
         gridLinesContainer = gridContainer;   // zapamietaj do przelaczania klawiszem
 
-        // Rysuj diamenty izometryczne dla ka�dej kom�rki
+        // Rysuj diamenty izometryczne dla kazdej komorki
         for (int x = 0; x < gridWidth; x++)
         {
             for (int y = 0; y < gridHeight; y++)
@@ -209,7 +209,7 @@ public class GridManager : MonoBehaviour
             return WorldToGrid(worldPoint);
         }
 
-        return new Vector2Int(-1, -1); // Poza siatk�
+        return new Vector2Int(-1, -1); // Poza siatka
     }
 
     public float GetCellSize()

@@ -238,13 +238,6 @@ public class BuildingSystem : MonoBehaviour
         Debug.Log("✅ Budynek postawiony - wybierz kolejny z UI");
     }
 
-    // DEPRECATED - teraz używamy BuildingData.sprite
-    Sprite GetBuildingSprite(string type)
-    {
-        Debug.LogWarning("GetBuildingSprite jest deprecated - używaj BuildingData");
-        return null;
-    }
-
     public void SetBuildingType(string type)
     {
         Debug.Log($"🔍 SetBuildingType wywołane z: '{type}'");
@@ -294,50 +287,6 @@ public class BuildingSystem : MonoBehaviour
             ResourceManager.Instance.RemoveResource("drewno", data.woodCost);
         if (data.stoneCost > 0)
             ResourceManager.Instance.RemoveResource("kamien", data.stoneCost);
-    }
-
-    // Stare metody - backward compatibility (deprecated)
-    bool CanAffordBuilding(string type)
-    {
-        switch (type)
-        {
-            case "Tartak":
-                return ResourceManager.Instance.GetResourceAmount("drewno") >= 10;
-            case "Pole Zbo�a":
-                return ResourceManager.Instance.GetResourceAmount("drewno") >= 5;
-            case "Kamienio�om":
-                return ResourceManager.Instance.GetResourceAmount("drewno") >= 8;
-            case "Zbieracze":
-                return ResourceManager.Instance.GetResourceAmount("drewno") >= 6;
-            case "Dom":
-                return ResourceManager.Instance.GetResourceAmount("drewno") >= 15 &&
-                       ResourceManager.Instance.GetResourceAmount("kamien") >= 10;
-            default:
-                return true;
-        }
-    }
-
-    void PayForBuilding(string type)
-    {
-        switch (type)
-        {
-            case "Tartak":
-                ResourceManager.Instance.RemoveResource("drewno", 10);
-                break;
-            case "Pole Zbo�a":
-                ResourceManager.Instance.RemoveResource("drewno", 5);
-                break;
-            case "Kamienio�om":
-                ResourceManager.Instance.RemoveResource("drewno", 8);
-                break;
-            case "Zbieracze":
-                ResourceManager.Instance.RemoveResource("drewno", 6);
-                break;
-            case "Dom":
-                ResourceManager.Instance.RemoveResource("drewno", 15);
-                ResourceManager.Instance.RemoveResource("kamien", 10);
-                break;
-        }
     }
 
     void RemoveBuilding()
