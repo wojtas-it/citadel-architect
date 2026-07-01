@@ -110,3 +110,8 @@ Assets/Scripts/
 
 ## Status
 The core game loop (building, settler economy, day/night, raids, combat, defense) is tested and working. Some elements (enemy type mix, ranged combat, training, Game Over UI) are **code-complete** and need in-scene wiring/testing; see `docs/UNITY-GUIDE.md`. Number balance (HP/damage/costs) uses placeholder values, exposed as SerializeFields for tuning.
+
+---
+
+## License
+This is a coursework and personal portfolio project, shared for review purposes - not licensed for reuse or redistribution. Third-party assets (fonts, sprite packs, etc.) remain the property of their respective owners.
