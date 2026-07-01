@@ -1,58 +1,58 @@
-# Hardening raidów + Piekarnia — checklist testów (branch `piotr/dev`)
+# Raid hardening + Bakery: test checklist (branch `piotr/dev`)
 
-Zmiany scalone do `piotr/dev` (2 merge): **raid robustness** (Fix 1-4) + **Piekarnia** (łańcuch zboże→chleb).
-Najpierw KROKI W EDYTORZE (raz), potem SCENARIUSZE w Play. Jak coś nie działa → **wklej Console log**.
-
----
-
-## A. Kroki w edytorze (zrób raz, przed testem)
-
-1. **Otwórz projekt, poczekaj na rekompilację. Oczekiwane: 0 błędów.** Jak są błędy CS → wklej je, nie idź dalej.
-2. **Utwórz asset Piekarni:** menu `Tools > Citadel > Create Piekarnia Asset`. Powstaje `Assets/Scripts/Buildings/Data/Piekarnia.asset` (pomarańczowy placeholder). Bezpieczne do ponownego kliknięcia.
-3. **Zarejestruj Piekarnię w systemie budowania (edycja sceny):** zaznacz GameObject **BuildingSystem** → Inspector → pole **Available Buildings** → zwiększ Size o 1 → przeciągnij `Piekarnia.asset` do nowego slotu.
-4. **Dodaj przycisk Piekarni do menu budowania (edycja sceny/UI):** skopiuj istniejący przycisk producenta (np. **Tartak**), zmień napis na „Piekarnia", a w jego `OnClick` ustaw `BuildingSystem.SetBuildingType` z argumentem dokładnie `Piekarnia`.
-5. **Auto-panel + mix:** uruchom `Tools > Citadel > Setup Defense Loop`. W Console szukaj `BuildingPanelController auto-created...` (Fix 4) — to znaczy że panel z przyciskami Trenuj/Flaga się utworzył (lub że znalazł istniejący).
-6. **Mix od raidu #1 (Fix 3):** Twoja scena ma już zapisany `mixSchedule`, więc nowy default sam się nie nadpisze. Wybierz: **RaidManager → RaidConfig → mixSchedule → Size = 0**, potem ponownie `Setup Defense Loop` (przebuduje mix z wariantami), **ALBO** ręcznie ustaw pierwszy bracket (`fromRaidNumber = 1`) na Wilk 70 / Łucznik 20 / Miecznik 10. Sprawdź też że `RaidConfig.fallbackType` wskazuje na EnemyData **Wilk**.
-7. **Ctrl+S** (zapis sceny).
+Changes merged into `piotr/dev` (2 merges): **raid robustness** (Fix 1-4) + **Bakery** (grain to bread chain).
+First do the EDITOR STEPS (once), then the PLAY SCENARIOS. If something does not work, paste the Console log.
 
 ---
 
-## B. Scenariusze w Play
+## A. Editor steps (do once, before testing)
 
-### Test 1 — Mix typów wrogów + wizual (Fix 1 + Fix 3)
-- Postaw Cytadelę + 2 Domy. Kliknij **Wywołaj najazd**.
-- ✅ Oczekiwane: **czerwone kształty** maszerują z JEDNEJ krawędzi: Kwadrat=Wilk, Trójkąt=Łucznik, Romb=Miecznik — każdy z labelem; rozstawione wzdłuż krawędzi.
-- ❌ Błąd: widać tylko szare/niebieskie kwadraty (brak wrogów) · czerwone kwadraty BEZ kształtu/labela (mix/fallback niepodpięty) · log `nie wyspawnowano zadnego wroga`.
-
-### Test 2 — Anty-klastrowanie spawnu (Fix 2)
-- Obserwuj moment spawnu wrogów.
-- ✅ Oczekiwane: wrogowie na RÓŻNYCH komórkach wzdłuż krawędzi (nie kupka na jednym polu).
-- ❌ Błąd: wszyscy na jednym polu · spam `komorka (x,y) zajeta przez jednostke -- nie spawnowano` (pojedyncze przy ciasnej mapie są OK).
-
-### Test 3 — Łucznik strzela z dystansu
-- **Wymaga Cytadeli.** Zrekrutuj 1-2 wojowników (cel dla łucznika). Wywołaj raid (raid #1 ma teraz 20% szansy na Łucznika; albo tymczasowo ustaw `fallbackType = Lucznik`).
-- ✅ Oczekiwane: czerwony **Trójkąt** zatrzymuje się ~4 pola od celu, co ~2s **czerwona linia** błyska do celu, HP celu spada. Log `Lucznik strzela...`.
-- ❌ Błąd: trójkąt wchodzi w zwarcie i nie strzela (brak Cytadeli / `Configure` pominięte) · HP spada bez linii = kosmetyka URP (OK, obrażenia działają).
-
-### Test 4 — Piekarnia: łańcuch zboże→chleb
-- Postaw **Pole Zboża** + przypisz pracownika → `zboze` rośnie. Postaw **Piekarnię** + przypisz pracownika.
-- ✅ Oczekiwane: co cykl `zboze` spada, `chleb` rośnie. Gdy `zboze` się skończy → log `Piekarnia: brak zboze` (throttled) i auto-wznowienie gdy zboże wróci.
-- ❌ Błąd: `chleb` rośnie BEZ spadku `zboze` (= „darmowy chleb", wejście niepodpięte) · brak produkcji w ogóle (sprawdź czy Piekarnia ma pracownika i czy nie jest noc).
-
-### Test 5 — Trening wojowników (odblokowany przez chleb)
-- Z `chleb > 0` (z Piekarni), **w dzień** zaznacz Koszary → przycisk **Trenuj** aktywny, „Koszt: 3 chleba". Kliknij.
-- ✅ Oczekiwane: pasek postępu ~10s → `Trening zakonczony — poziom Koszar 2`, koszt → 6. Drugi trening → L3 → „Maks. poziom", przycisk nieaktywny. Wojownicy wystawieni w raidzie po L2/L3 mają wyższy pasek HP (60/75 zamiast 50).
-- ❌ Błąd: Trenuj wyszarzony (brak chleba / noc / brak panelu) · brak przycisku Trenuj (Fix 4 nie utworzył panelu — sprawdź log z kroku A5).
-
-### Test 6 — Auto BuildingPanel (Fix 4)
-- Po `Setup Defense Loop` Console: `BuildingPanelController auto-created...` (lub znalazł istniejący). Kliknięcie w budynek pokazuje panel z przyciskami.
-- ❌ Błąd: panel się nie pokazuje / przyciski nie działają → możliwe niezgodne nazwy pól w `SetObjectRef` (wklej Console — to szybki fix).
+1. **Open the project and wait for recompilation. Expected: 0 errors.** If there are CS errors, paste them and stop here.
+2. **Create the Bakery asset:** menu `Tools > Citadel > Create Piekarnia Asset`. This creates `Assets/Scripts/Buildings/Data/Piekarnia.asset` (orange placeholder). Safe to click again.
+3. **Register the Bakery in the building system (scene edit):** select the **BuildingSystem** GameObject, open the Inspector, find the **Available Buildings** field, increase the Size by 1, and drag `Piekarnia.asset` into the new slot.
+4. **Add the Bakery button to the build menu (scene/UI edit):** duplicate an existing producer button (e.g. **Sawmill**), change its label to "Bakery", and set its `OnClick` to call `BuildingSystem.SetBuildingType` with the argument exactly `Piekarnia`.
+5. **Auto-panel + mix:** run `Tools > Citadel > Setup Defense Loop`. Look for `BuildingPanelController auto-created...` in the Console (Fix 4); this means the panel with the Train/Flag buttons was created (or an existing one was found).
+6. **Mix starting from raid #1 (Fix 3):** your scene already has a saved `mixSchedule`, so the new default will not overwrite it automatically. Either set **RaidManager -> RaidConfig -> mixSchedule -> Size = 0**, then run `Setup Defense Loop` again (rebuilds the mix with variants), OR manually set the first bracket (`fromRaidNumber = 1`) to Wolf 70 / Archer 20 / Swordsman 10. Also check that `RaidConfig.fallbackType` points to the **Wolf** EnemyData.
+7. **Ctrl+S** (save the scene).
 
 ---
 
-## Znane zastrzeżenia (nie-blokujące)
-- Linia strzału łucznika może być niewidoczna na URP — **obrażenia i tak trafiają** (hitscan).
-- Fix 4 podpina pola panelu po nazwach (`SerializedObject`); jeśli któraś nazwa pola w `BuildingPanelController` jest inna, panel się nie zepnie — objawi się w Teście 6, naprawimy z logu.
+## B. Play scenarios
 
-## Po testach
-Potwierdź co działa / co nie (z logami). Naprawimy resztki, a **na koniec dnia** scalimy `piotr/dev` + branch Filipa → `master`.
+### Test 1: enemy type mix + visuals (Fix 1 + Fix 3)
+- Place a Citadel and 2 Houses. Click **Trigger raid**.
+- Expected (PASS): **red shapes** march in from ONE edge: Square = Wolf, Triangle = Archer, Diamond = Swordsman, each with a label, spread out along the edge.
+- Failure (FAIL): only gray/blue squares visible (no enemies) / red squares WITHOUT a shape or label (mix/fallback not wired) / log says "no enemy was spawned".
+
+### Test 2: spawn anti-clustering (Fix 2)
+- Watch the moment enemies spawn.
+- Expected (PASS): enemies land on DIFFERENT cells along the edge (not stacked on one tile).
+- Failure (FAIL): everyone on one tile / spammed log "cell (x,y) occupied by a unit, not spawning" (occasional ones on a tight map are fine).
+
+### Test 3: Archer fires from range
+- **Requires a Citadel.** Recruit 1-2 warriors (a target for the archer). Trigger a raid (raid #1 now has a 20% chance of an Archer; or temporarily set `fallbackType = Lucznik`).
+- Expected (PASS): the red **Triangle** stops about 4 tiles from its target, a **red line** flashes toward the target roughly every 2s, and the target's HP drops. Log: "Archer firing...".
+- Failure (FAIL): the triangle closes to melee range and never fires (no Citadel / `Configure` was skipped) / HP drops with no visible line (cosmetic URP issue, damage still works, this is fine).
+
+### Test 4: Bakery, grain to bread chain
+- Place a **Wheat Field** and assign a worker; `grain` increases. Place a **Bakery** and assign a worker.
+- Expected (PASS): each cycle `grain` decreases and `bread` increases. When `grain` runs out, log "Bakery: no grain" (throttled), and production auto-resumes once grain is available again.
+- Failure (FAIL): `bread` increases WITHOUT `grain` decreasing ("free bread", input not wired) / no production at all (check the Bakery has a worker and it is not night).
+
+### Test 5: warrior training (unlocked by bread)
+- With `bread > 0` (from the Bakery), during the day, select the Barracks; the **Train** button should be active with "Cost: 3 bread". Click it.
+- Expected (PASS): a progress bar runs for about 10s, then "Training complete, Barracks level 2", cost becomes 6. A second training run reaches L3, "Max level", button disabled. Warriors deployed in a raid at L2/L3 have a higher HP bar (60/75 instead of 50).
+- Failure (FAIL): Train button is grayed out (no bread / night / no panel) / no Train button at all (Fix 4 did not create the panel; check the log from step A5).
+
+### Test 6: auto BuildingPanel (Fix 4)
+- After `Setup Defense Loop`, the Console should show `BuildingPanelController auto-created...` (or report finding an existing one). Clicking a building shows the panel with buttons.
+- Failure (FAIL): panel does not show / buttons do not work, possibly mismatched field names in `SetObjectRef` (paste the Console log, quick fix).
+
+---
+
+## Known caveats (non-blocking)
+- The archer's shot line may be invisible on URP; damage still lands regardless (hitscan).
+- Fix 4 wires panel fields by name (`SerializedObject`); if a field name in `BuildingPanelController` differs, the panel will not wire up. This will show up in Test 6 and can be fixed from the log.
+
+## After testing
+Confirm what works and what does not (with logs). We will fix any remaining issues, and at the end of the day merge `piotr/dev` plus Filip's branch into `master`.

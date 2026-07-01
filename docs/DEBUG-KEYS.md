@@ -1,46 +1,46 @@
 # Debug Keys (Citadel Architect)
 
-Wszystkie klawisze dzialaja TYLKO w scenie rozgrywki (GameScene). W menu / wyborze
-scenariusza sa nieaktywne.
+All keys work ONLY in the gameplay scene (GameScene). They are inactive in the
+menu / scenario selection.
 
-| Klawisz | Akcja                                          | Zrodlo (skrypt)            |
-| ------- | ---------------------------------------------- | -------------------------- |
-| 1       | Spawn Cywil pod kursorem myszy                 | DebugSpawnInput.cs         |
-| 2       | Spawn Wojownik pod kursorem myszy              | DebugSpawnInput.cs         |
-| 3       | Spawn Wrog pod kursorem myszy                  | DebugSpawnInput.cs         |
-| N       | Przeskocz pore dnia (dzien <-> noc)            | DayNightCycle.cs           |
-| V       | Wymus zwyciestwo (pokazuje VictoryScreen)      | DebugWinLoseInput.cs       |
-| K       | Wymus przegrana (HP Cytadeli -> 0, GameOver)   | DebugWinLoseInput.cs       |
-| O       | Wymus nowy cel dynamiczny (P4)                 | DebugP4Input.cs            |
-| P       | Wymus losowe zdarzenie (P4)                    | DebugP4Input.cs            |
-| Z       | Skok do dnia przed zima (test zimy)            | DebugP4Input.cs            |
-| G       | Wlacz/wylacz podswietlenie siatki izometrycznej| GridManager.cs             |
+| Key | Action                                          | Source (script)            |
+| --- | ------------------------------------------------ | --------------------------- |
+| 1   | Spawn Civilian under the mouse cursor            | DebugSpawnInput.cs         |
+| 2   | Spawn Warrior under the mouse cursor             | DebugSpawnInput.cs         |
+| 3   | Spawn Enemy under the mouse cursor               | DebugSpawnInput.cs         |
+| N   | Skip to the next time of day (day <-> night)     | DayNightCycle.cs           |
+| V   | Force victory (shows VictoryScreen)              | DebugWinLoseInput.cs       |
+| K   | Force defeat (Citadel HP -> 0, GameOver)         | DebugWinLoseInput.cs       |
+| O   | Force a new dynamic objective (P4)               | DebugP4Input.cs            |
+| P   | Force a random event (P4)                        | DebugP4Input.cs            |
+| Z   | Jump to the day before winter (winter testing)   | DebugP4Input.cs            |
+| G   | Toggle the isometric grid highlight               | GridManager.cs             |
 
-## Szczegoly
+## Details
 
-- **1 / 2 / 3** -- jednostka pojawia sie w komorce siatki pod kursorem. Jesli mysz
-  jest poza siatka, akcja jest pomijana (log w konsoli).
-- **N** -- natychmiastowy przeskok do nastepnej pory dnia. Na switcie dzien -> noc -> dzien
-  zwieksza sie licznik dni (uzyteczne do testu warunku zwyciestwa "/ 365" oraz nocy).
-- **V** -- wywoluje `WinConditionManager.TriggerVictory()`. VictoryScreen (subskrybent
-  `WinConditionManager.OnVictory`) wyswietla ekran zwyciestwa i zatrzymuje czas.
-- **K** -- znajduje budynek Cytadela (buildingName == "Cytadela") i zadaje obrazenia
-  rowne aktualnemu HP, sprowadzajac je do 0. GameOverOverlay (poll HP <= 0) pokazuje
-  ekran przegranej. Statycznego zdarzenia `RaidEvent.OnCitadelDestroyed` nie da sie
-  wywolac z zewnatrz -- dlatego uzywamy sciezki HP -> 0, ktora uruchamia ten sam flow.
+- **1 / 2 / 3** - the unit appears in the grid cell under the cursor. If the mouse
+  is off the grid, the action is skipped (logged to the console).
+- **N** - jumps immediately to the next time of day. At dawn (day -> night -> day)
+  the day counter increments (useful for testing the "/ 365" victory condition and night behavior).
+- **V** - calls `WinConditionManager.TriggerVictory()`. VictoryScreen (subscribed to
+  `WinConditionManager.OnVictory`) shows the victory screen and stops time.
+- **K** - finds the Citadel building (buildingName == "Cytadela") and deals damage
+  equal to its current HP, bringing it to 0. GameOverOverlay (which polls for HP <= 0) shows
+  the defeat screen. The static `RaidEvent.OnCitadelDestroyed` event cannot be triggered
+  externally, so this key uses the HP -> 0 path instead, which drives the same flow.
 
-- **O** -- `ObjectiveManager.DebugSpawnNow()` natychmiast tworzy losowy cel dynamiczny
-  (zasob / populacja / wojownicy / budynek) z deadline'em. Baner u gory + wpis w panelu CELE z lewej.
-- **Z** -- `DayNightCycle.SetDayNumber(FirstWinterDay-1)` przeskakuje do dnia tuz przed zima. Nastepnie
-  nacisnij **N** dwa razy (noc -> swit), aby wejsc w zime o switcie i wyzwolic zimowa konsumpcje chleba.
-- **G** -- przelacza widocznosc kontenera `GridLines` (izometryczna siatka diamentow). Przydatne, by
-  zobaczyc czysty teren bez nakladki siatki. Klawisz konfigurowalny w `GridManager` (pole `toggleGridKey`).
-- **P** -- `RandomEventScheduler.DebugFireNow()` natychmiast odpala losowe zdarzenie z puli
-  (Pozar / Snieżyca[zima] / Plaga szczurow / Zaraza / Dzikie zwierzeta / Urodzaj[poza zima] / Kupiec /
-  Przybysze / Lagodna pogoda). Jesli slot eventu jest zajety (raid/Susza), proba jest pomijana (log).
+- **O** - `ObjectiveManager.DebugSpawnNow()` immediately creates a random dynamic objective
+  (resource / population / warriors / building) with a deadline. Shows a banner at the top plus an entry in the OBJECTIVES panel on the left.
+- **Z** - `DayNightCycle.SetDayNumber(FirstWinterDay-1)` jumps to the day right before winter. Then
+  press **N** twice (night -> dawn) to enter winter at dawn and trigger winter bread consumption.
+- **G** - toggles visibility of the `GridLines` container (the isometric diamond grid). Useful for
+  seeing the terrain without the grid overlay. The key is configurable via `GridManager` (`toggleGridKey` field).
+- **P** - `RandomEventScheduler.DebugFireNow()` immediately fires a random event from the pool
+  (Fire / Blizzard [winter] / Rat Plague / Plague / Wild Animals / Good Harvest [non-winter] / Trader /
+  Newcomers / Mild Weather). If the event slot is busy (raid/Drought), the attempt is skipped (logged).
 
-## Uwaga o przyciskach debugowych (Susza / Najazd)
+## Note on debug buttons (Drought / Raid)
 
-Przyciski "Wywolaj susze" i "Wywolaj najazd" w HUD sa widoczne TYLKO w scenariuszu
-Prototyp (sandbox). W normalnych scenariuszach susze i najazdy pojawiaja sie automatycznie,
-wiec te przyciski sa ukrywane (RaidButtonHandler.cs).
+The "Trigger drought" and "Trigger raid" buttons in the HUD are visible ONLY in the
+Prototype scenario (sandbox). In normal scenarios, droughts and raids trigger automatically,
+so these buttons are hidden (RaidButtonHandler.cs).

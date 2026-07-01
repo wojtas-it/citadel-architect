@@ -1,158 +1,158 @@
-# 🏗️ Przewodnik po kodzie Citadel Architect
+# Citadel Architect code guide
 
-## 1. Stack technologiczny
+## 1. Tech stack
 
-| Warstwa | Technologia | Uwagi |
+| Layer | Technology | Notes |
 |---|---|---|
-| Silnik | **Unity 6000.2.7f2** | 2D, projekt zaliczeniowy |
-| Język | **C#** | klasyczny **MonoBehaviour** — **bez ECS/DOTS** |
-| Rendering | **URP 17.2** (Universal Render Pipeline) | 2D sprites + sortingOrder do głębi izo |
-| UI | **uGUI** (`Canvas`) + **TextMeshPro** (TMP, część `com.unity.ugui` 2.0) | całe HUD-y budowane **w kodzie** |
-| Dane statyczne | **ScriptableObject** | `BuildingData`, `EnemyData`, `UnitVisualSet` |
-| Zapis | **JsonUtility + System.IO.File** | JSON w `Application.persistentDataPath` |
-| Input | **Legacy Input Manager** (`Input.GetKeyDown`, `Input.mousePosition`) | mimo że pakiet Input System jest zainstalowany — projekt używa starego API (tryb „Both") |
-| Pathfinding | **własny A\*** | NIE Unity NavMesh |
-| Assembly | **jedna** (`Assembly-CSharp`) | brak `.asmdef` → wszystkie 107 skryptów widzą się nawzajem bez `using` namespace'ów (poza `Scenarios`) |
+| Engine | **Unity 6000.2.7f2** | 2D, coursework project |
+| Language | **C#** | classic **MonoBehaviour**, no ECS/DOTS |
+| Rendering | **URP 17.2** (Universal Render Pipeline) | 2D sprites with sortingOrder for iso depth |
+| UI | **uGUI** (`Canvas`) + **TextMeshPro** (TMP, part of `com.unity.ugui` 2.0) | all HUDs are built in code |
+| Static data | **ScriptableObject** | `BuildingData`, `EnemyData`, `UnitVisualSet` |
+| Save system | **JsonUtility + System.IO.File** | JSON in `Application.persistentDataPath` |
+| Input | **Legacy Input Manager** (`Input.GetKeyDown`, `Input.mousePosition`) | even though the Input System package is installed, the project uses the old API ("Both" mode) |
+| Pathfinding | **custom A\*** | not Unity NavMesh |
+| Assembly | **single** (`Assembly-CSharp`) | no `.asmdef`, so all 107 scripts can see each other without namespace `using` (except `Scenarios`) |
 
-**Co z tego wynika dla nauki:** prawie wszystko to singletony + komponenty MonoBehaviour gadające przez **eventy C#**. Nie ma magii frameworków — czytasz `Update()` i eventy.
+**What this means for learning the codebase:** almost everything is singletons plus MonoBehaviour components talking through **C# events**. There is no framework magic - just read `Update()` and the events.
 
 ---
 
-## 2. Struktura folderów (`Assets/Scripts/`)
+## 2. Folder structure (`Assets/Scripts/`)
 
-| Folder | Odpowiedzialność | Kluczowe pliki |
+| Folder | Responsibility | Key files |
 |---|---|---|
-| **Core/** | managery stanu globalnego | `ResourceManager`, `PopulationManager`, `DayNightCycle`, `GridManager`*(w Grid/)*, `SeasonManager`, `SurvivalManager`, `WinConditionManager`, `HealingManager`, `SettlerRegistry`, `GameManager`, `SaveLoadManager`/`SaveSystem`/`SaveData`, `ObjectiveManager`/`Objective` |
-| **Grid/** | siatka izometryczna | `GridManager` (grid↔świat, okupacja), `WildernessTerrain` (dzicz), `GridDebugDisplay` |
-| **Buildings/** | budynki | `BuildingSystem` (stawianie), `Building`, `BuildingData` (SO), `WorkerSlots`, `HospitalBuilding`, `KoszaryTraining`, `Editor/*Setup.cs` (twórcy assetów) |
-| **Production/** | produkcja | `ProductionBuilding` |
-| **Events/** | zdarzenia (Strategy) | `GameEventSystem`, `BaseGameEvent`, `DroughtEvent`, `RaidEvent`, `RaidConfig`, `RaidScheduler`, `RandomEventScheduler`, `*Event.cs` (P4: Fire/Plague/Blizzard…) |
-| **Units/** | jednostki + AI | `Unit`, `Civilian`, `Warrior`, `Enemy`, `EnemyAI`, `WarriorAI`, `CivilianDefenderAI`, `UnitSpawner`, `UnitRegistry`, `UnitVisualSet` (sprite'y Filipa), `FlagPlacement`, `DebugSpawnInput`, `DebugWinLoseInput`, `DebugP4Input` |
-| **Combat/** | obrażenia | `Health` (HP Cytadeli, `IDamageable`) |
+| **Core/** | global state managers | `ResourceManager`, `PopulationManager`, `DayNightCycle`, `GridManager` *(in Grid/)*, `SeasonManager`, `SurvivalManager`, `WinConditionManager`, `HealingManager`, `SettlerRegistry`, `GameManager`, `SaveLoadManager`/`SaveSystem`/`SaveData`, `ObjectiveManager`/`Objective` |
+| **Grid/** | isometric grid | `GridManager` (grid to world, occupancy), `WildernessTerrain` (wilderness), `GridDebugDisplay` |
+| **Buildings/** | buildings | `BuildingSystem` (placement), `Building`, `BuildingData` (SO), `WorkerSlots`, `HospitalBuilding`, `KoszaryTraining` (Barracks training), `Editor/*Setup.cs` (asset creators) |
+| **Production/** | production | `ProductionBuilding` |
+| **Events/** | events (Strategy) | `GameEventSystem`, `BaseGameEvent`, `DroughtEvent`, `RaidEvent`, `RaidConfig`, `RaidScheduler`, `RandomEventScheduler`, `*Event.cs` (P4: Fire/Plague/Blizzard...) |
+| **Units/** | units and AI | `Unit`, `Civilian`, `Warrior`, `Enemy`, `EnemyAI`, `WarriorAI`, `CivilianDefenderAI`, `UnitSpawner`, `UnitRegistry`, `UnitVisualSet` (Filip's sprites), `FlagPlacement`, `DebugSpawnInput`, `DebugWinLoseInput`, `DebugP4Input` |
+| **Combat/** | damage | `Health` (Citadel HP, `IDamageable`) |
 | **Pathfinding/** | A* | `Pathfinder` |
-| **Scenarios/** | scenariusze | `ScenarioData`, `ScenarioCatalog`, `ScenarioManager`, `ScenarioApplier` (jedyny `namespace CitadelArchitect.Scenarios`) |
-| **UI/** | HUD-y i ekrany | `HUDController` (główny, scene-wired), `MainMenuUI`, `GameOverOverlay`, `VictoryScreen`, `GameSpeedController`, `DayProgressHUD`, `SurvivalHUD`, `ObjectiveHUD`, `NotificationBanner`, `ActiveEventHUD`, `KarczmaPanel`, `CitadelRepair`, `CitadelHealthBar`, `BuildingPanelController`, `BuildingSelector`, `HealingDisplay`, `EventTimerDisplay` |
-| **Editor/** | narzędzia edytora | `ApplyGameConfig`, `ApplyP3Config` (chirurgiczne settery sceny z weryfikacją OK/FAIL) |
+| **Scenarios/** | scenarios | `ScenarioData`, `ScenarioCatalog`, `ScenarioManager`, `ScenarioApplier` (the only place using `namespace CitadelArchitect.Scenarios`) |
+| **UI/** | HUDs and screens | `HUDController` (main, scene-wired), `MainMenuUI`, `GameOverOverlay`, `VictoryScreen`, `GameSpeedController`, `DayProgressHUD`, `SurvivalHUD`, `ObjectiveHUD`, `NotificationBanner`, `ActiveEventHUD`, `KarczmaPanel`, `CitadelRepair`, `CitadelHealthBar`, `BuildingPanelController`, `BuildingSelector`, `HealingDisplay`, `EventTimerDisplay` |
+| **Editor/** | editor tools | `ApplyGameConfig`, `ApplyP3Config` (surgical scene setters with OK/FAIL verification) |
 
 ---
 
-## 3. Wzorce architektoniczne (to jest „kręgosłup" gry)
+## 3. Architectural patterns (the game's backbone)
 
-### A) Singleton manager — `Instance`
-Każdy globalny system to MonoBehaviour z `public static X Instance`. Wzorzec w `Awake()`:
+### A) Singleton manager - `Instance`
+Every global system is a MonoBehaviour with a `public static X Instance`. Pattern used in `Awake()`:
 ```csharp
 void Awake() { if (Instance == null) Instance = this; else Destroy(gameObject); }
 ```
-Reszta kodu woła np. `ResourceManager.Instance.AddResource("drewno", 5)`. Tak komunikują się systemy — bez wstrzykiwania zależności.
+The rest of the code calls it like `ResourceManager.Instance.AddResource("wood", 5)`. This is how systems talk to each other, with no dependency injection.
 
-### B) Self-bootstrap PERSISTENT (najważniejszy wzorzec w tym projekcie)
-Większość managerów/HUD-ów **tworzy się sama** — nie trzeba ich wieszać na scenie:
+### B) Self-bootstrap PERSISTENT (the most important pattern in this project)
+Most managers/HUDs **create themselves**; they don't need to be placed in the scene:
 ```csharp
 [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
 static void Bootstrap() {
     if (Instance != null) return;
     var go = new GameObject("XManager");
-    DontDestroyOnLoad(go);                 // przeżywa zmianę sceny
+    DontDestroyOnLoad(go);                 // survives scene changes
     Instance = go.AddComponent<XManager>();
 }
 ```
-**Krytyczna pułapka (gryzła nas 2×):** `AfterSceneLoad` odpala się **RAZ** — przy pierwszej scenie (MainMenu). Dlatego manager **subskrybuje `SceneManager.sceneLoaded`** i re-inicjalizuje się/odbudowuje UI przy KAŻDYM wejściu do GameScene. Wzorzec referencyjny: `Core/SurvivalManager.cs`, `Core/GameSpeedController.cs`, `UI/SurvivalHUD.cs`. Bez tego HUD pojawiłby się raz i znikał po powrocie z menu.
+**Critical pitfall (bit us twice):** `AfterSceneLoad` fires **once**, on the first scene load (MainMenu). Because of this, the manager **subscribes to `SceneManager.sceneLoaded`** and re-initializes/rebuilds its UI on every entry into GameScene. Reference pattern: `Core/SurvivalManager.cs`, `Core/GameSpeedController.cs`, `UI/SurvivalHUD.cs`. Without this the HUD would appear once and disappear after returning from the menu.
 
 ### C) Event-driven (C# `event`)
-Systemy nie pollują się nawzajem — emitują eventy:
-| Event | Gdzie | Kto słucha |
+Systems don't poll each other; they emit events:
+| Event | Where | Who listens |
 |---|---|---|
-| `ResourceManager.OnResourceChanged` | po zmianie zasobów | HUDController, SurvivalHUD |
-| `DayNightCycle.OnPhaseChanged(Phase)` | świt/zmierzch | SurvivalManager, SettlerRegistry, RaidScheduler, ObjectiveManager, SaveLoadManager, SeasonManager |
-| `PopulationManager.OnPopulationChanged` | zmiana populacji | SettlerRegistry (reconcile cywili) |
-| `GridManager.OnGridChanged` (**static**) | postaw/usuń budynek | Unit (re-path), SettlerRegistry (zakwaterowanie) |
-| `WinConditionManager.OnVictory` (static) | dzień ≥ cel | VictoryScreen |
-| `RaidEvent.OnCitadelDestroyed` (static) | HP Cytadeli=0 w raidzie | GameOverOverlay |
+| `ResourceManager.OnResourceChanged` | after a resource change | HUDController, SurvivalHUD |
+| `DayNightCycle.OnPhaseChanged(Phase)` | dawn/dusk | SurvivalManager, SettlerRegistry, RaidScheduler, ObjectiveManager, SaveLoadManager, SeasonManager |
+| `PopulationManager.OnPopulationChanged` | population change | SettlerRegistry (reconciles civilians) |
+| `GridManager.OnGridChanged` (**static**) | building placed/removed | Unit (re-path), SettlerRegistry (housing) |
+| `WinConditionManager.OnVictory` (static) | day >= target | VictoryScreen |
+| `RaidEvent.OnCitadelDestroyed` (static) | Citadel HP = 0 during a raid | GameOverOverlay |
 
-### D) Strategy — system zdarzeń
-`Events/BaseGameEvent.cs` to abstrakcja (`OnStart/OnTick/OnEnd`, `Duration`, `Finish()`). `GameEventSystem` trzyma `Dictionary<Type, BaseGameEvent>` i odpala `StartEvent<T>()`. **Tylko 1 zdarzenie naraz** (Susza, Raid, P4-zdarzenia dzielą slot). Dodanie nowego zdarzenia = nowa klasa `: BaseGameEvent` (zobacz moje `Events/FireEvent.cs` jako najprostszy przykład).
+### D) Strategy - the event system
+`Events/BaseGameEvent.cs` is the abstraction (`OnStart/OnTick/OnEnd`, `Duration`, `Finish()`). `GameEventSystem` holds a `Dictionary<Type, BaseGameEvent>` and fires `StartEvent<T>()`. **Only one event runs at a time** (Drought, Raid, and the P4 events share the slot). Adding a new event means a new class `: BaseGameEvent` (see `Events/FireEvent.cs` for the simplest example).
 
-### E) Data-driven — ScriptableObject
-`BuildingData` (SO) definiuje budynek (koszt, rozmiar, czy produkuje, input→output, maxWorkers, maxHP…). `BuildingSystem` jest generyczny — czyta `BuildingData`. Dodanie budynku = nowy asset SO (twórcy w `Buildings/Editor/*Setup.cs`), zero zmian w logice. Tak samo `EnemyData` (typy wrogów) i `UnitVisualSet` (sprite'y).
+### E) Data-driven - ScriptableObject
+`BuildingData` (SO) defines a building (cost, size, whether it produces, input-to-output, maxWorkers, maxHP, etc). `BuildingSystem` is generic and reads `BuildingData`. Adding a building means a new SO asset (created via `Buildings/Editor/*Setup.cs`), with zero logic changes. The same applies to `EnemyData` (enemy types) and `UnitVisualSet` (sprites).
 
-### F) Rozdział: model logiczny vs warstwa fizyczna
-**Bardzo ważne do zrozumienia populacji.** `PopulationManager` to **tylko liczby** (`currentPopulation`, `usedPopulation`, `morale`). `SettlerRegistry` to **fizyczne cywile** (GameObject na siatce). Binding jednokierunkowy: zmiana liczników → `OnPopulationChanged` → `SettlerRegistry.Reconcile()` spawnuje/despawnuje cywili, by pasowali do liczb. Dlatego po wczytaniu gry osadnicy „pojawiają się sami".
-
----
-
-## 4. Jak i GDZIE dzieją się konkretne rzeczy
-
-### ▸ Uruchomienie / scena
-Sceny (Build Settings): `MainMenu`(0) → `GameScene`(2). `MainMenuUI` buduje menu, ustawia `ScenarioManager.Selected`, ładuje GameScene. W GameScene `ScenarioApplier` seeduje grę z wybranego scenariusza (`Scenarios/ScenarioApplier.cs` → `Apply()`). Managery self-bootstrapują się i wpinają w `sceneLoaded`.
-
-### ▸ Siatka izometryczna — `Grid/GridManager.cs`
-- `GridToWorld(x,y)` — siatka logiczna (kwadratowa) → świat izometryczny 2:1. **Iso jest tylko w renderze** — pathfinding/logika myślą kwadratowo.
-- `ScreenToGrid(mousePos)` — kursor → komórka.
-- Okupacja: `bool[,] occupiedCells` (budynki) + `Dictionary<Vector2Int,Unit>` (jednostki) — osobno.
-
-### ▸ Budowanie — `Buildings/BuildingSystem.cs`
-Flow: `Update()` czyta mysz → `PlaceBuilding()`:
-1. `ScreenToGrid` → komórka, liczy origin = środek − rozmiar/2.
-2. Sprawdza okupację (`GridManager.AreCellsOccupied`), dzicz (`WildernessTerrain`), koszt (`ResourceManager`).
-3. `Instantiate(buildingPrefab)` → `Building.Initialize(x,y,data)`.
-4. `Building.Initialize` dokłada komponenty wg `BuildingData`: `Health` (gdy maxHP>0), `WorkerSlots` (gdy maxWorkers>0), `KoszaryTraining` (gdy isBarracks).
-5. Jeśli `isProducer` → `BuildingSystem` dokłada `ProductionBuilding`. Jeśli `isHealer` → `HospitalBuilding`.
-6. `GridManager.SetCellsOccupied(...)` + `RaiseGridChanged()` (re-path jednostek).
-> Moja metoda `ReconstructBuilding(name,x,y)` (P6) odtwarza budynek programowo tą samą logiką przy wczytywaniu.
-
-### ▸ Produkcja — `Production/ProductionBuilding.cs`
-`Update()` (kolejność guardów ważna):
-1. noc (`DayNightCycle.IsNight`) → stop.
-2. raid (`GameEventSystem.IsActive<RaidEvent>()`) → stop.
-3. **Zaraza** (`IsActive<PlagueEvent>()`) → stop wszystkiego.
-4. **Susza** (`IsActive<DroughtEvent>()`) → stop tylko `zboze`/`jagody`.
-5. `WorkerSlots.ActiveWorkers` skaluje tempo; `Produce()` zdejmuje input (łańcuch np. zboże→chleb) i dodaje output do `ResourceManager`.
-
-### ▸ Populacja i osadnicy — `Core/PopulationManager.cs` + `Core/SettlerRegistry.cs`
-Przypisanie pracownika: `WorkerSlots.AssignOne()` → `PopulationManager.UsePopulation(1)` (current−−, used++) → `OnPopulationChanged` → `SettlerRegistry` wysyła fizycznego cywila do budynku; po dojściu `WorkerSlots.ActivateOne()` aktywuje produkcję. O zmierzchu/świcie `SettlerRegistry.HandlePhaseChanged` kieruje cywili do domów/pracy (kolejka „staggered" po kilka/klatkę).
-
-### ▸ Czas i pory roku — `Core/DayNightCycle.cs` + `Core/SeasonManager.cs`
-`DayNightCycle.Update()` ma **własny akumulator** `phaseTimer += Time.deltaTime`; gdy przekroczy `dayDuration`/`nightDuration` → `FlipPhase()` → `OnPhaseChanged`. Świt zwiększa `dayNumber`. **Pauza działa za darmo**, bo przy `Time.timeScale=0` `Time.deltaTime==0`. `SeasonManager.Update()` wylicza sezon z `DayNumber`: `(startSeason + (DayNumber-1)/91) % 4`.
-
-### ▸ Zdarzenia + raid + walka
-- **Harmonogram raidu:** `Events/RaidScheduler.cs` (na świt sprawdza czy czas; odkłada gdy slot zajęty) → `GameEventSystem.StartEvent<RaidEvent>()`.
-- **`Events/RaidEvent.cs` (`OnStart`):** liczy budżet HP z dnia (`RaidConfig`), spawnuje wrogów **z dziczy** (`WildernessTerrain.GetSpawnCells`) przez `UnitSpawner.Spawn<Enemy>`, każdy dostaje `EnemyAI` celujący w Cytadelę; wystawia wojowników z Koszar (`DeployDefenders`). `OnTick` kończy raid na kill-all (`UnitRegistry.EnemyCount==0`) lub HP Cytadeli=0.
-- **Walka:** Cytadela ma `Combat/Health.cs` (`IDamageable`); jednostki implementują `IDamageable` same. `Units/UnitRegistry.cs` trzyma liczniki żywych (AI nie woła `FindObjectsOfType` co klatkę). AI: `EnemyAI`/`WarriorAI`/`CivilianDefenderAI`.
-- **Przegrana/wygrana:** `UI/GameOverOverlay.cs` (poll: HP Cytadeli≤0 **lub** morale≤0 → ekran) i `UI/VictoryScreen.cs` (event `OnVictory` z `WinConditionManager`).
-- **Wilki (P4):** `RandomEventScheduler` ustawia `RaidConfig.SetNextRaidScale(0.4)` i odpala zwykły `RaidEvent` (mniejszy budżet).
-
-### ▸ Cele dynamiczne (P4) — `Core/ObjectiveManager.cs`
-Na świt: rozlicza aktywne cele (sukces→nagroda, po deadline→kara morale), czasem spawnuje nowy. `Core/Objective.cs` to plain-data (serializowalne pod zapis). HUD: `UI/ObjectiveHUD.cs`.
-
-### ▸ Zapis/wczytywanie (P6) — `Core/SaveLoadManager.cs`
-- **Zapis:** `Capture()` zbiera stan (zasoby, dzień, budynki+pracownicy+HP, populacja/morale, cele, kadencja raidów) → `SaveSystem.Save()` → JSON (`SaveData.cs` to DTO). Autozapis na świt + ręczny w pauzie.
-- **Wczytanie (handshake):** menu ustawia `PendingLoadScenarioId` → LoadScene → po gotowości sceny i `ScenarioApplier.AppliedThisScene` → `ApplyLoad()` nadpisuje stan (odtwarza budynki przez `BuildingSystem.ReconstructBuilding`, przypisuje pracowników, `DayNightCycle.SetDayNumber`).
-
-### ▸ UI / HUD — dwa style
-- **`UI/HUDController.cs`** — główny HUD (zasoby/populacja/morale), **wpięty w scenę** (pola `[SerializeField] TMP`), kodowanie **Windows-1250 → NIE edytować**.
-- **Reszta HUD-ów** — self-bootstrap, budują **własny `Canvas` w kodzie** (sortingOrder ~31000, ekrany końca 32000). To dlatego nie trzeba ich wieszać ręcznie.
+### F) Separation: logical model vs physical layer
+**Important for understanding the population system.** `PopulationManager` is **just numbers** (`currentPopulation`, `usedPopulation`, `morale`). `SettlerRegistry` holds the **physical civilians** (GameObjects on the grid). The binding is one-directional: a counter change fires `OnPopulationChanged`, then `SettlerRegistry.Reconcile()` spawns/despawns civilians to match the numbers. This is why settlers "appear on their own" after loading a save.
 
 ---
 
-## 5. Konwencje i pułapki (must-know zanim coś zmienisz)
+## 4. What happens where
 
-1. **Kodowanie:** `HUDController.cs` jest Win-1250 → **nie ruszać** (mojibake). Nowe pliki = UTF-8 (polskie znaki OK). Dlatego piwo/sezon mają osobny `SurvivalHUD`, a nie są dopisane do HUDController.
-2. **AfterSceneLoad odpala raz** → managery muszą używać persistent + `sceneLoaded` (patrz §3B).
-3. **Unity 6 API:** `FindObjectsByType(FindObjectsSortMode.None)` / `FindFirstObjectByType` zamiast przestarzałych `FindObjectsOfType`/`FindObjectOfType`.
-4. **1 zdarzenie naraz** (slot w `GameEventSystem`) — raid blokuje Suszę i odwrotnie.
-5. **`Time.deltaTime`** używany wszędzie → pauza i prędkość x2/x4 działają automatycznie.
-6. **Scena to domena gracza** — zmiany layoutu robisz w Unity; kod zwykle ich nie commituje (stąd self-bootstrap zamiast wpinania w scenę).
+### Startup / scene flow
+Scenes (Build Settings): `MainMenu`(0) -> `GameScene`(2). `MainMenuUI` builds the menu, sets `ScenarioManager.Selected`, and loads GameScene. In GameScene, `ScenarioApplier` seeds the game from the selected scenario (`Scenarios/ScenarioApplier.cs` -> `Apply()`). Managers self-bootstrap and hook into `sceneLoaded`.
+
+### Isometric grid - `Grid/GridManager.cs`
+- `GridToWorld(x,y)` converts the logical (square) grid into the 2:1 isometric world. **Iso is a rendering-only concept**; pathfinding and logic think in squares.
+- `ScreenToGrid(mousePos)` converts the cursor position into a cell.
+- Occupancy: `bool[,] occupiedCells` (buildings) and `Dictionary<Vector2Int,Unit>` (units) are tracked separately.
+
+### Building placement - `Buildings/BuildingSystem.cs`
+Flow: `Update()` reads the mouse, then `PlaceBuilding()`:
+1. `ScreenToGrid` gives a cell; the origin is computed as center minus size/2.
+2. Checks occupancy (`GridManager.AreCellsOccupied`), wilderness (`WildernessTerrain`), and cost (`ResourceManager`).
+3. `Instantiate(buildingPrefab)` then `Building.Initialize(x,y,data)`.
+4. `Building.Initialize` adds components based on `BuildingData`: `Health` (when maxHP > 0), `WorkerSlots` (when maxWorkers > 0), `KoszaryTraining` (when isBarracks).
+5. If `isProducer`, `BuildingSystem` adds `ProductionBuilding`. If `isHealer`, it adds `HospitalBuilding`.
+6. `GridManager.SetCellsOccupied(...)` and `RaiseGridChanged()` (re-paths units).
+> The `ReconstructBuilding(name,x,y)` method (P6) rebuilds a building programmatically using the same logic when loading a save.
+
+### Production - `Production/ProductionBuilding.cs`
+`Update()` (guard order matters):
+1. night (`DayNightCycle.IsNight`) -> stop.
+2. raid (`GameEventSystem.IsActive<RaidEvent>()`) -> stop.
+3. **Plague** (`IsActive<PlagueEvent>()`) -> stops everything.
+4. **Drought** (`IsActive<DroughtEvent>()`) -> stops only `grain`/`berries`.
+5. `WorkerSlots.ActiveWorkers` scales the rate; `Produce()` consumes input (e.g. grain -> bread chain) and adds output to `ResourceManager`.
+
+### Population and settlers - `Core/PopulationManager.cs` + `Core/SettlerRegistry.cs`
+Assigning a worker: `WorkerSlots.AssignOne()` calls `PopulationManager.UsePopulation(1)` (current--, used++), which fires `OnPopulationChanged`, and `SettlerRegistry` sends a physical civilian to the building; once they arrive, `WorkerSlots.ActivateOne()` activates production. At dusk/dawn, `SettlerRegistry.HandlePhaseChanged` routes civilians to home/work in a staggered queue (a few per frame).
+
+### Time and seasons - `Core/DayNightCycle.cs` + `Core/SeasonManager.cs`
+`DayNightCycle.Update()` has **its own accumulator** `phaseTimer += Time.deltaTime`; once it exceeds `dayDuration`/`nightDuration`, `FlipPhase()` fires and raises `OnPhaseChanged`. Dawn increments `dayNumber`. **Pause works for free**, since `Time.deltaTime == 0` when `Time.timeScale = 0`. `SeasonManager.Update()` derives the season from `DayNumber`: `(startSeason + (DayNumber-1)/91) % 4`.
+
+### Events, raids, and combat
+- **Raid schedule:** `Events/RaidScheduler.cs` checks at dawn whether it is time (deferring if the slot is busy), then calls `GameEventSystem.StartEvent<RaidEvent>()`.
+- **`Events/RaidEvent.cs` (`OnStart`):** computes an HP budget from the day count (`RaidConfig`), spawns enemies **from the wilderness** (`WildernessTerrain.GetSpawnCells`) via `UnitSpawner.Spawn<Enemy>`, gives each an `EnemyAI` that targets the Citadel, and deploys warriors from the Barracks (`DeployDefenders`). `OnTick` ends the raid on a kill-all (`UnitRegistry.EnemyCount == 0`) or when Citadel HP reaches 0.
+- **Combat:** the Citadel has `Combat/Health.cs` (`IDamageable`); units implement `IDamageable` themselves. `Units/UnitRegistry.cs` keeps live counts (so AI does not call `FindObjectsOfType` every frame). AI: `EnemyAI`/`WarriorAI`/`CivilianDefenderAI`.
+- **Loss/win:** `UI/GameOverOverlay.cs` polls for Citadel HP <= 0 **or** morale <= 0 to show the screen; `UI/VictoryScreen.cs` listens for the `OnVictory` event from `WinConditionManager`.
+- **Wolves (P4):** `RandomEventScheduler` sets `RaidConfig.SetNextRaidScale(0.4)` and triggers a regular `RaidEvent` (smaller budget).
+
+### Dynamic objectives (P4) - `Core/ObjectiveManager.cs`
+At dawn: resolves active objectives (success grants a reward, missing the deadline costs morale), and occasionally spawns a new one. `Core/Objective.cs` is plain data (serializable for saves). HUD: `UI/ObjectiveHUD.cs`.
+
+### Save/load (P6) - `Core/SaveLoadManager.cs`
+- **Save:** `Capture()` gathers state (resources, day, buildings with workers and HP, population/morale, objectives, raid cadence), then `SaveSystem.Save()` writes it as JSON (`SaveData.cs` is the DTO). Autosave at dawn, plus a manual save while paused.
+- **Load (handshake):** the menu sets `PendingLoadScenarioId`, loads the scene, and once the scene and `ScenarioApplier.AppliedThisScene` are ready, `ApplyLoad()` overwrites state (rebuilds buildings via `BuildingSystem.ReconstructBuilding`, reassigns workers, calls `DayNightCycle.SetDayNumber`).
+
+### UI/HUD - two styles
+- **`UI/HUDController.cs`** - the main HUD (resources/population/morale), **wired into the scene** (`[SerializeField] TMP` fields), encoded in **Windows-1250, do not edit**.
+- **Everything else** - self-bootstraps and builds **its own `Canvas` in code** (sortingOrder around 31000, end screens at 32000). That is why they don't need to be placed in the scene manually.
 
 ---
 
-## 6. Od czego zacząć czytać (ścieżka nauki)
+## 5. Conventions and pitfalls (must-know before changing anything)
 
-1. `Core/GridManager.cs` — fundament (siatka, świat, okupacja).
-2. `Buildings/BuildingSystem.cs` + `Buildings/BuildingData.cs` — jak powstaje budynek.
-3. `Production/ProductionBuilding.cs` + `Buildings/WorkerSlots.cs` — produkcja i pracownicy.
-4. `Core/PopulationManager.cs` + `Core/SettlerRegistry.cs` — model vs fizyka.
-5. `Core/DayNightCycle.cs` — rytm gry + wzorzec eventów.
-6. `Events/BaseGameEvent.cs` → `GameEventSystem.cs` → `RaidEvent.cs` — Strategy + raid.
-7. `Core/SaveLoadManager.cs` — jak cały stan jest spinany w jedno.
+1. **Encoding:** `HUDController.cs` is Windows-1250; **do not touch it** (risk of mojibake). New files use UTF-8 (Polish characters are fine). This is why beer/season display lives in a separate `SurvivalHUD` instead of being added to `HUDController`.
+2. **`AfterSceneLoad` fires once**, so managers must be persistent and use `sceneLoaded` (see section 3B).
+3. **Unity 6 API:** use `FindObjectsByType(FindObjectsSortMode.None)` / `FindFirstObjectByType` instead of the deprecated `FindObjectsOfType`/`FindObjectOfType`.
+4. **Only one event at a time** (slot in `GameEventSystem`): a raid blocks Drought and vice versa.
+5. **`Time.deltaTime`** is used everywhere, so pause and x2/x4 speed work automatically.
+6. **The scene is the designer's domain:** layout changes happen in the Unity editor; code generally does not commit them (hence self-bootstrap instead of scene wiring).
 
-Plus **`docs/PRZEGLAD-GRY.md`** §20 ma mapę „która mechanika → który plik".
+---
+
+## 6. Where to start reading (learning path)
+
+1. `Core/GridManager.cs` - the foundation (grid, world, occupancy).
+2. `Buildings/BuildingSystem.cs` + `Buildings/BuildingData.cs` - how a building comes to be.
+3. `Production/ProductionBuilding.cs` + `Buildings/WorkerSlots.cs` - production and workers.
+4. `Core/PopulationManager.cs` + `Core/SettlerRegistry.cs` - model vs physical layer.
+5. `Core/DayNightCycle.cs` - the game's rhythm and the event pattern.
+6. `Events/BaseGameEvent.cs` -> `GameEventSystem.cs` -> `RaidEvent.cs` - Strategy and raids.
+7. `Core/SaveLoadManager.cs` - how the whole state is tied together.
+
+Also see **`docs/PRZEGLAD-GRY.md`** section 20 for a map from "which mechanic" to "which file".

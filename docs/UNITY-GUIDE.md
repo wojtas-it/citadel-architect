@@ -1,328 +1,321 @@
-# Citadel Architect — Przewodnik Unity (setup + testy)
+# Citadel Architect: Unity Guide (setup + tests)
 
-> **Żywy dokument.** Claude dopisuje sekcje w miarę jak fazy lądują w `master`.
-> Rób sekcje **po kolei**. Każda ma: ⚙️ SETUP (co kliknąć w Unity) + 🧪 TESTY (co sprawdzić).
-> Status na górze mówi, które sekcje są już gotowe do zrobienia, a które czekają na merge.
+> **Living document.** Sections are appended as phases land in `master`.
+> Work through sections **in order**. Each has: SETUP (what to click in Unity) and TESTS (what to check).
+> The status table at the top shows which sections are ready to work on and which are waiting on a merge.
 
-**Ostatnia aktualizacja:** 2026-05-30
+**Last updated:** 2026-05-30
 
 ---
 
-## 📊 Status faz (kod w `master`)
+## Phase status (code in `master`)
 
-| Faza | Kod | Twoja robota w Unity | Status |
+| Phase | Code | Your Unity work | Status |
 |------|-----|----------------------|--------|
-| 1 Jednostki | ✅ | — | gotowe + przetestowane |
-| 2 Pathfinding | ✅ | — | gotowe + przetestowane |
-| 3 Walka + HP Cytadeli | ✅ | — | gotowe + przetestowane |
-| 4 Osadnicy + Koszary | ✅ | ✅ zrobione | gotowe (B1 deferred) |
-| 4.1 Leczenie + Szpital | ✅ | ✅ zrobione | gotowe |
-| 10 Dzień/Noc | ✅ | ✅ zrobione | gotowe |
-| **5 (05-01) Raid-spine** | ✅ **w master** | ⬇️ **SEKCJA A** | gotowe do testu |
-| **4.2 Fizyczni osadnicy** | ✅ **w master** | ⬇️ **SEKCJA B** | gotowe do testu |
-| **5 (05-02) Wojownicy bronią** | ✅ **w master** | ⬇️ **SEKCJA C** | gotowe do testu |
-| **5 (05-03) Flaga rally** | ✅ **w master** | ⬇️ **SEKCJA D** | gotowe do testu |
-| **8 Typy wrogów + auto-raid** | ✅ **w master** | ⬇️ **SEKCJA E** (wymaga assetów!) | gotowe do setupu |
-| **12 Trening** | ✅ **w master** | ⬇️ **SEKCJA F** | gotowe do setupu |
-| **6 Cywile hide/defend** | ✅ **w master** | ⬇️ **SEKCJA G** | gotowe do testu |
-| **9 Ranged łucznicy** | ✅ **w master** | ⬇️ **SEKCJA H** | gotowe do testu |
-| **7 UI raidu + Game Over** | ✅ **w master** | ⬇️ **SEKCJA I** (UI-heavy setup) | gotowe do setupu |
-| **11 Routine (residual)** | ✅ **w master** | ⬇️ **SEKCJA J** | gotowe do testu |
-| **13 Balans + integracja** | ✅ **w master** | ⬇️ **SEKCJA K** (finał) | gotowe do testu |
+| 1 Units | done | - | done and tested |
+| 2 Pathfinding | done | - | done and tested |
+| 3 Combat + Citadel HP | done | - | done and tested |
+| 4 Settlers + Barracks | done | done | done (B1 deferred) |
+| 4.1 Healing + Hospital | done | done | done |
+| 10 Day/Night | done | done | done |
+| **5 (05-01) Raid spine** | **in master** | **SECTION A below** | ready to test |
+| **4.2 Physical settlers** | **in master** | **SECTION B below** | ready to test |
+| **5 (05-02) Warriors defend** | **in master** | **SECTION C below** | ready to test |
+| **5 (05-03) Rally flag** | **in master** | **SECTION D below** | ready to test |
+| **8 Enemy types + auto-raid** | **in master** | **SECTION E below** (requires assets!) | ready to set up |
+| **12 Training** | **in master** | **SECTION F below** | ready to set up |
+| **6 Civilian hide/defend** | **in master** | **SECTION G below** | ready to test |
+| **9 Ranged archers** | **in master** | **SECTION H below** | ready to test |
+| **7 Raid UI + Game Over** | **in master** | **SECTION I below** (UI-heavy setup) | ready to set up |
+| **11 Routine (residual)** | **in master** | **SECTION J below** | ready to test |
+| **13 Balance + integration** | **in master** | **SECTION K below** (final) | ready to test |
 
-> 🎉 **MILESTONE CODE-COMPLETE** — wszystkie 14 faz w `master`. Pozostała robota to Twój setup w scenie + play-test (sekcje A-K). Audyt: 64 skrypty, wszystkie `.meta`, zero merge-konfliktów.
-| 6 Cywile hide/defend | ⏳ | sekcja | czeka |
-| 8 Typy wrogów + auto-raid | 🔄 planowanie | sekcja | czeka |
-| 12 Trening | 🔄 planowanie | sekcja | czeka |
-| 7 UI raidu + Game Over | ⏳ | sekcja | czeka |
-| 9 Ranged | ⏳ | sekcja | czeka |
-| 11 Routine (residual) | ⏳ | sekcja | czeka |
-| 13 Balans + integracja | ⏳ | sekcja | czeka |
+> **MILESTONE CODE-COMPLETE**: all 14 phases are in `master`. What remains is your in-scene setup plus playtesting (sections A-K). Audit: 64 scripts, all with `.meta` files, zero merge conflicts.
 
-> **Legenda:** ✅ zrobione · 🔄 w toku (agent) · ⏳ czeka na poprzednie · ⬇️ instrukcja niżej
+> **Legend:** "done" = complete, "in progress" = an agent is working on it, "waiting" = blocked on a previous section, section letters point to the instructions below.
 
 ---
 
-## 🔑 Zasady ogólne (przypomnienie)
+## General rules (reminder)
 
-- **Po każdym `git pull`/zmianie kodu** → wróć do Unity, poczekaj aż się przekompiluje, **zerknij na Console** (czerwone błędy → wklej mi).
-- **Lewy klik** w budynek = zaznacz (panel). **Lewy klik** w pusty = odznacz. Wybór z menu = tryb stawiania. **Prawy klik** = anuluj stawianie / usuń budynek.
-- **Hot-keys debug:** `1` = Cywil, `2` = Wojownik, `3` = Wróg (spawn pod myszą). `N` = przeskocz porę dnia.
-- **Skracaj czasy** do testów: `DayNightCycle.dayDuration/nightDuration` ~10s; `HealingManager.dayLengthSeconds` ~10s.
-- Budynki produkcyjne **nie produkują same** — trzeba ręcznie przypisać pracowników (klik budynek → panel → `+`).
-
----
-
-# SEKCJA A — Phase 5 (05-01): Raid-spine 🔴 DO ZROBIENIA TERAZ
-
-**Co to daje:** prawdziwy najazd — klik „Wywołaj najazd" → wrogowie spawnują z krawędzi, idą pathfindingiem do Cytadeli i ją atakują (HP Cytadeli maleje); po drodze polują na pobliskich obrońców. Raid kończy się gdy wszyscy wrogowie zginą. *(Wojownicy z Koszar wychodzący bronić = dopiero 05-02; tu obrońców testujesz debug-spawnem.)*
-
-### ⚙️ SETUP
-1. Otwórz `Assets/Scenes/GameScene.unity`, poczekaj na kompilację, sprawdź Console (0 błędów).
-2. Znajdź na scenie GameObject z komponentami debug (ten, gdzie wcześniej dodałeś `RaidButtonHandler` + `DebugSpawnInput`).
-3. Dodaj komponent **`RaidConfig`** na dowolny stały GameObject (np. ten z managerami albo nowy „RaidConfig"). Zostaw domyślne wartości (to knoby budżetu/ostrzeżenia — balans później).
-4. Upewnij się, że przycisk **„Wywołaj najazd"** istnieje (z Phase 1 `RaidButtonHandler`) — teraz odpala prawdziwy `RaidEvent` zamiast starego testu pathfindingu.
-5. Zapisz scenę (Ctrl+S).
-
-### 🧪 TESTY
-| # | Co zrobić | Oczekiwane |
-|---|-----------|------------|
-| A1 | Postaw **Cytadelę**, wejdź w Play, kliknij **„Wywołaj najazd"** | Po krótkim ostrzeżeniu wrogowie (czerwone kwadraty) spawnują się z JEDNEJ losowej krawędzi |
-| A2 | Obserwuj wrogów | Idą pathfindingiem do Cytadeli, omijają budynki |
-| A3 | Klik Cytadelę, patrz `Health` w Inspectorze | Gdy wróg dojdzie i jest obok — **HP Cytadeli maleje** |
-| A4 | Hot-key `2` (Wojownik) postaw na drodze wrogów | Wrogowie **przerywają marsz** i atakują pobliskiego wojownika (priorytet w ~3 komórkach), po jego śmierci **wracają** do Cytadeli |
-| A5 | Zabij wszystkich wrogów (debug-spawn wojowników obok) | Raid się **kończy** (log „Najazd…"/OnEnd), można odpalić kolejny |
-| A6 | Naciśnij `N` kilka razy (kolejne dni), potem „Wywołaj najazd" | Budżet rośnie z numerem dnia → **więcej/mocniejszych** wrogów |
-| A7 | Podczas raidu kliknij „Wywołaj suszę" (i odwrotnie) | **Zablokowane** — log „Zdarzenie już aktywne!" (EVT-06) |
-| A8 | Odpal samą Suszę | Nadal działa 120s (regresja Phase 1 OK) |
-| A9 | (opcjonalnie) doprowadź HP Cytadeli do 0 | Log „Cytadela zniszczona!" (ekran Game Over to Phase 7 — jeszcze go nie ma) |
-
-> ⚠️ W 05-01 wojownicy z Koszar **jeszcze nie wychodzą sami** — to 05-02. Tu obrońców do testu A4 stawiasz hot-keyem `2`.
+- **After every `git pull`/code change**: go back to Unity, wait for it to recompile, **check the Console** (paste any red errors back to me).
+- **Left click** on a building selects it (opens the panel). **Left click** on empty ground deselects. Choosing an item from the build menu enters placement mode. **Right click** cancels placement / removes a building.
+- **Debug hotkeys:** `1` = Civilian, `2` = Warrior, `3` = Enemy (spawn under the mouse). `N` = skip to the next time of day.
+- **Shorten durations** for testing: `DayNightCycle.dayDuration/nightDuration` to about 10s; `HealingManager.dayLengthSeconds` to about 10s.
+- Production buildings **do not produce on their own**; you must manually assign workers (click the building, open the panel, click `+`).
 
 ---
 
-# SEKCJA B — Phase 4.2: Fizyczni osadnicy 🟢 DO ZROBIENIA
+# SECTION A: Phase 5 (05-01), Raid spine - DO THIS NOW
 
-**Co to daje:** pracownicy/cywile to teraz **widoczne ludziki** chodzące dom↔praca: przy przypisaniu wychodzą z domu i fizycznie idą do budynku (produkcja rusza **po dojściu**, nie od razu); nocą wracają do domów (produkcja stoi), rano wracają do pracy; jednostki nie nakładają się 1:1 (sub-cell offset). Fundament pod wojowników (05-02) i cywili (Phase 6). *(wchłania większość Phase 11)*
+**What this adds:** a real raid. Click "Trigger raid" and enemies spawn from the map edge, pathfind to the Citadel, and attack it (Citadel HP drops); along the way they hunt nearby defenders. The raid ends once all enemies are dead. *(Warriors from the Barracks marching out to defend is 05-02; here you test defenders with the debug spawn keys.)*
 
-### ⚙️ SETUP
-1. Odśwież Unity (kompilacja, Console 0 błędów).
-2. Pusty GameObject **`SettlerRegistry`** → Add Component **`SettlerRegistry`**. Pola: `Settlers Per Frame` = 5 (default), **`Homeless Fallback Cell`** = np. `(25, 25)` (gdzie stają bezdomni osadnicy — ustaw centralnie/widocznie).
-3. Postaw **1-2 Domy** (każdy daje miejsca = `populationProvided`, Dom=5). Osadnicy ponad pojemność domów → „Homeless" stoją w fallback cell (to OK, nie bug).
-4. *(opcjonalnie)* prędkość chodzenia = `Unit.secondsPerCell`; sub-cell jitter jest automatyczny.
+### SETUP
+1. Open `Assets/Scenes/GameScene.unity`, wait for compilation, check the Console (0 errors).
+2. Find the GameObject in the scene with the debug components (the one where you earlier added `RaidButtonHandler` and `DebugSpawnInput`).
+3. Add the **`RaidConfig`** component to any persistent GameObject (e.g. the one with the other managers, or a new "RaidConfig" object). Leave the default values (these are budget/warning knobs; balance them later).
+4. Make sure the **"Trigger raid"** button exists (from Phase 1's `RaidButtonHandler`); it now fires a real `RaidEvent` instead of the old pathfinding test.
+5. Save the scene (Ctrl+S).
 
-### 🧪 TESTY
-| # | Co zrobić | Oczekiwane |
+### TESTS
+| # | Do this | Expected |
 |---|-----------|------------|
-| B-1 | Przypisz pracownika (klik budynek → `+`) | Szary ludzik **fizycznie idzie** z domu do budynku; produkcja rusza **po dojściu** (nie od razu) |
-| B-2 | Odepnij (`−`) | Ludzik **wraca** w stronę domu; slot dezaktywuje się od razu |
-| B-3 | Tempo produkcji | 1 pracownik = baza; 2 = ~2× (liczą się tylko ci, co **doszli**) |
-| B-4 | Zmierzch (poczekaj na noc / `N`) | Wszyscy osadnicy **idą do domów**; produkcja staje |
-| B-5 | Świt | Osadnicy **wracają do pracy**; produkcja wznawia |
-| B-6 | Dużo jednostek w jednym miejscu | **Nie nakładają się** idealnie — lekki offset sub-cell |
-| B-7 | Regresja Phase 4 | Przypisz/odepnij dalej poprawnie aktualizuje liczniki ról; brak desyncu |
+| A1 | Place a **Citadel**, enter Play, click **"Trigger raid"** | After a brief warning, enemies (red squares) spawn from ONE random edge |
+| A2 | Watch the enemies | They pathfind to the Citadel, going around buildings |
+| A3 | Click the Citadel, watch `Health` in the Inspector | Once an enemy reaches it and is adjacent, **Citadel HP drops** |
+| A4 | Use hotkey `2` (Warrior) to place one in the enemies' path | Enemies **break off** and attack the nearby warrior (priority within about 3 cells), then **return** to the Citadel once it dies |
+| A5 | Kill all enemies (debug-spawn warriors nearby) | The raid **ends** (log shows "Raid..."/OnEnd), and a new one can be triggered |
+| A6 | Press `N` several times (advance days), then trigger a raid | The budget grows with the day number, so there are **more/stronger** enemies |
+| A7 | During a raid, click "Trigger drought" (and vice versa) | **Blocked**, log shows "Event already active!" (EVT-06) |
+| A8 | Trigger Drought on its own | Still runs for 120s (Phase 1 regression check, OK) |
+| A9 | (optional) bring Citadel HP to 0 | Log shows "Citadel destroyed!" (the Game Over screen is Phase 7, not yet built) |
 
-> 💡 `instantActivate=false` (nowy default): produkcja czeka aż pracownik dojdzie. Jak ludzik nie może dojść (otoczony) → zatrzymuje się łagodnie (fallback Phase 2). Leczenie (4.1) bez zmian.
-> ⚠️ Sekcja A (raid-spine) i B (osadnicy) możesz testować niezależnie. Kolejne sekcje (wojownicy w raidzie, flaga, typy wrogów…) dopiszę gdy kod wyląduje.
+> In 05-01, warriors from the Barracks **do not yet deploy on their own**; that is 05-02. For test A4, place defenders with hotkey `2`.
 
 ---
 
-# SEKCJA C — Phase 5 (05-02): Wojownicy bronią 🟢 DO ZROBIENIA
+# SECTION B: Phase 4.2, Physical settlers - TO DO
 
-**Co to daje:** podczas raidu wojownicy przypisani do Koszar **wychodzą fizycznie** bronić, walczą z wrogami / trzymają pierścień wokół Cytadeli, a po raidzie **wracają do Koszar i znikają**. Śmierć wojownika poprawnie spada z licznika Koszar + rośnie „Ranni" (bez podwójnego liczenia). *(Kierowanie flagą = Sekcja D, wkrótce.)*
+**What this adds:** workers/civilians are now **visible people** walking between home and work: on assignment they leave home and physically walk to the building (production starts **on arrival**, not immediately); at night they return home (production halts), and in the morning they go back to work; units do not overlap 1:1 (sub-cell offset). This is the foundation for warriors (05-02) and civilians (Phase 6). *(Absorbs most of Phase 11.)*
 
-### ⚙️ SETUP
-- Brak nowego setupu — używa Koszar (Sekcja Phase 4) + RaidConfig (Sekcja A) + SettlerRegistry (Sekcja B). Tylko **odśwież Unity** (nowy `WarriorAI.cs`; Console 0 błędów).
+### SETUP
+1. Refresh Unity (recompile, Console 0 errors).
+2. Create an empty GameObject **`SettlerRegistry`**, add the **`SettlerRegistry`** component. Fields: `Settlers Per Frame` = 5 (default), **`Homeless Fallback Cell`** = e.g. `(25, 25)` (where homeless settlers stand; pick somewhere central/visible).
+3. Place **1-2 Houses** (each provides slots via `populationProvided`, a House gives 5). Settlers beyond house capacity become "Homeless" and stand at the fallback cell (this is expected, not a bug).
+4. *(optional)* walking speed is `Unit.secondsPerCell`; sub-cell jitter is automatic.
 
-### 🧪 TESTY
-| # | Co zrobić | Oczekiwane |
+### TESTS
+| # | Do this | Expected |
 |---|-----------|------------|
-| C-1 | Zrekrutuj 2-3 wojowników, kliknij „Wywołaj najazd" | Wojownicy (niebieskie) **pojawiają się obok Koszar**; licznik „Wojownicy: N" bez zmian |
-| C-2 | Obserwuj | Idą do najbliższego wroga, walczą melee; bez wrogów w pobliżu → ustawiają się wokół Cytadeli |
-| C-3 | Pokonaj wszystkich wrogów | Wojownicy **wracają do Koszar i znikają**; licznik niezmieniony (jeśli nikt nie zginął) |
-| C-4 | Doprowadź do śmierci wojownika | „Wojownicy: N" spada o poległych; „Ranni: K" rośnie o tyle samo; `usedPopulation` spada — **bez podwójnego liczenia** |
-| C-5 | Po wyleczeniu (Phase 4.1) | Polegli wracają do puli, można ich znów rekrutować |
-| C-6 | Sub-cell | Wojownicy/wrogowie nie nakładają się 1:1 |
+| B-1 | Assign a worker (click building, then `+`) | A gray figure **physically walks** from home to the building; production starts **on arrival** (not immediately) |
+| B-2 | Unassign (`-`) | The figure **walks back** toward home; the slot deactivates immediately |
+| B-3 | Production rate | 1 worker = base rate; 2 = about 2x (only settlers who **arrived** count) |
+| B-4 | Dusk (wait for night / press `N`) | All settlers **walk home**; production halts |
+| B-5 | Dawn | Settlers **return to work**; production resumes |
+| B-6 | Many units in one spot | They **do not overlap** perfectly; a slight sub-cell offset is applied |
+| B-7 | Phase 4 regression | Assign/unassign still correctly updates the role counters; no desync |
 
-> ⚠️ Wymaga: Koszary z wojownikami + Cytadela + raid. To pełny test pętli obrony (bez flagi — ta w Sekcji D).
+> `instantActivate=false` (the new default): production waits until a worker arrives. If a figure cannot reach the building (surrounded), it stops gracefully (Phase 2 fallback). Healing (4.1) is unchanged.
+> Sections A (raid spine) and B (settlers) can be tested independently. Later sections (warriors in a raid, the flag, enemy types, etc.) will be added here as their code lands.
 
-# SEKCJA D — Phase 5 (05-03): Flaga rally 🟢 DO ZROBIENIA
+---
 
-**Co to daje:** kierowanie wojownikami w boju — klik Koszary → przycisk **Flaga** → stawiasz flagę na mapie → wojownicy **tej** Koszary maszerują tam; napotkany wróg po drodze = walka, potem powrót do flagi; prawy klik na fladze = odwołanie (powrót do domyślnej obrony). Wiele Koszar = wiele niezależnych drużyn.
+# SECTION C: Phase 5 (05-02), Warriors defend - TO DO
 
-### ⚙️ SETUP
-1. Odśwież Unity (nowe `RallyController.cs`, `FlagPlacement.cs`; Console 0 błędów).
-2. Dodaj komponent **`FlagPlacement`** na dowolny stały GameObject (singleton; np. nowy „RallySystem"). Opcjonalnie przypisz `flagSprite` (inaczej magenta placeholder).
-3. W panelu Koszar (z Sekcji Phase 4): zduplikuj przycisk **„Rekrutuj"**, zmień napis na **„Flaga"**, przypisz do nowego pola **`BuildingPanelController.flagButton`** (onClick wiąże się w kodzie — nie ustawiaj ręcznie).
-4. *(`RallyController` dodaje się sam do Koszar w runtime — bez ręcznego attach.)*
+**What this adds:** during a raid, warriors assigned to the Barracks **physically deploy** to defend, fight enemies or hold a ring around the Citadel, and after the raid **return to the Barracks and disappear**. A warrior's death correctly decrements the Barracks counter and increments "Wounded" (no double counting). *(Directing them with the flag is Section D, coming next.)*
 
-### 🧪 TESTY
-| # | Co zrobić | Oczekiwane |
+### SETUP
+- No new setup; this uses the Barracks (Phase 4 section), RaidConfig (Section A), and SettlerRegistry (Section B). Just **refresh Unity** (new `WarriorAI.cs`; Console 0 errors).
+
+### TESTS
+| # | Do this | Expected |
 |---|-----------|------------|
-| D-1 | Raid + ≥2 wojowników, klik Koszary → „Flaga" → klik komórkę | Flaga się stawia; wojownicy tej Koszary **maszerują do flagi** |
-| D-2 | Postaw flagę za wrogami | Wojownik po drodze **bije wroga** (w promieniu 6), potem **wraca do marszu** na flagę |
-| D-3 | Postaw drugą flagę dla tej Koszary | Wojownicy **przekierowują** na nową |
-| D-4 | Prawy klik na fladze (lub Koszarach) | Flaga znika, wojownicy wracają do **domyślnej obrony** (najbliższy wróg / Cytadela) |
-| D-5 | Prawy klik na **budynku** (nie fladze) | Budynek dalej **się usuwa** (arbitraż nie zepsuł rozbiórki) |
-| D-6 | 2 Koszary, 2 flagi | Każda drużyna słucha **swojej** flagi |
-| D-7 | Koniec raidu | Wszystkie flagi **znikają** |
+| C-1 | Recruit 2-3 warriors, click "Trigger raid" | Warriors (blue) **appear next to the Barracks**; the "Warriors: N" counter is unchanged |
+| C-2 | Watch them | They move toward the nearest enemy and fight in melee; with no enemies nearby they position themselves around the Citadel |
+| C-3 | Defeat all enemies | Warriors **return to the Barracks and disappear**; the counter is unchanged (if none died) |
+| C-4 | Let a warrior die | "Warriors: N" drops by the number lost; "Wounded: K" increases by the same amount; `usedPopulation` drops, **no double counting** |
+| C-5 | After healing (Phase 4.1) | Fallen warriors return to the pool and can be recruited again |
+| C-6 | Sub-cell | Warriors/enemies do not overlap 1:1 |
 
-> 🎉 To domyka **całą Phase 5** — pełna pętla: raid → wrogowie do Cytadeli → wojownicy bronią → flaga steruje → koniec. Sekcje A+B+C+D razem to grywalny core obrony.
+> Requires: a Barracks with warriors, a Citadel, and a raid. This is the full defense loop test (without the flag, covered in Section D).
 
-# SEKCJA E — Phase 8: Typy wrogów + auto-raid 🟡 WYMAGA SETUPU (assety)
+# SECTION D: Phase 5 (05-03), Rally flag - TO DO
 
-**Co to daje:** 3 typy wrogów (Wilk szybki / Łucznik / Miecznik-tank) z osobnymi statami z `EnemyData` SO; raid spawnuje **losowy mix** wg wag rosnących z dniami; **budżet** raidu (suma HP / dmg-na-minutę) rośnie z numerem dnia; **auto-raid** po kilku dniach grace. *(Strzał łucznika z dystansu = Sekcja G/Phase 9.)*
+**What this adds:** directing warriors in combat. Click the Barracks, click the **Flag** button, then place a flag on the map; warriors from **that** Barracks march there; an enemy encountered along the way triggers combat, then they return to the flag; right-clicking the flag clears it (returning to default defense). Multiple Barracks means multiple independent squads.
 
-### ⚙️ SETUP — to MUSISZ zrobić, inaczej raid użyje fallbacku
-1. Odśwież Unity (nowe `EnemyData.cs`, `EnemyLabel.cs`, `RaidScheduler.cs`; Console 0 błędów).
-2. **Stwórz 3 assety** EnemyData: Project → PPM → Create → **Citadel → Enemy Data**. Wartości:
+### SETUP
+1. Refresh Unity (new `RallyController.cs`, `FlagPlacement.cs`; Console 0 errors).
+2. Add the **`FlagPlacement`** component to any persistent GameObject (singleton; e.g. a new "RallySystem"). Optionally assign `flagSprite` (otherwise a magenta placeholder is used).
+3. In the Barracks panel (from the Phase 4 section): duplicate the **"Recruit"** button, relabel it **"Flag"**, and assign it to the new **`BuildingPanelController.flagButton`** field (the onClick handler is wired in code; do not set it manually).
+4. *(`RallyController` attaches itself to the Barracks at runtime; no manual attach needed.)*
 
-| Pole | Wilk | Łucznik | Miecznik (tank) |
+### TESTS
+| # | Do this | Expected |
+|---|-----------|------------|
+| D-1 | Raid plus 2+ warriors, click Barracks, then "Flag", then click a cell | The flag is placed; warriors from that Barracks **march to the flag** |
+| D-2 | Place the flag past some enemies | A warrior fights an enemy along the way (within a 6-cell radius), then **resumes marching** to the flag |
+| D-3 | Place a second flag for that Barracks | Warriors **redirect** to the new one |
+| D-4 | Right-click the flag (or the Barracks) | The flag disappears; warriors return to **default defense** (nearest enemy / Citadel) |
+| D-5 | Right-click a **building** (not a flag) | The building is still **removed** normally (the arbitration did not break demolition) |
+| D-6 | 2 Barracks, 2 flags | Each squad follows **its own** flag |
+| D-7 | Raid ends | All flags **disappear** |
+
+> This completes **all of Phase 5**: the full loop of raid, enemies march on the Citadel, warriors defend, the flag directs them, then it ends. Sections A+B+C+D together form a playable defense core.
+
+# SECTION E: Phase 8, Enemy types + auto-raid - REQUIRES SETUP (assets)
+
+**What this adds:** 3 enemy types (fast Wolf, Archer, tanky Swordsman) with separate stats from an `EnemyData` ScriptableObject; a raid spawns a **random mix** with weights that grow over the days; the raid's **budget** (total HP / damage-per-minute) grows with the day number; **auto-raid** after a few days of grace period. *(The archer's ranged attack is Section H/Phase 9.)*
+
+### SETUP: you MUST do this, or the raid falls back to a single type
+1. Refresh Unity (new `EnemyData.cs`, `EnemyLabel.cs`, `RaidScheduler.cs`; Console 0 errors).
+2. **Create 3 EnemyData assets**: Project window, right click, Create, **Citadel > Enemy Data**. Values:
+
+| Field | Wolf | Archer | Swordsman (tank) |
 |------|------|---------|------|
-| enemyName | Wilk | Łucznik | Miecznik |
+| enemyName | Wilk | Lucznik | Miecznik |
 | maxHP | 15 | 20 | **30** |
 | damage | 3 | 5 | **7** |
 | secondsPerCell | 0.4 | 0.6 | 0.8 |
 | attackInterval | 1 | 2 | 1.5 |
 | attackRange | 1 | 4 | 1 |
-| isRanged | ☐ | ☑ | ☐ |
-| **color** | **czerwony** | **czerwony** | **czerwony** (wszystkie czerwone — D-03) |
-| shape | (inny kształt) | (inny kształt) | (inny kształt) |
-| label | wilk | łucznik | tank |
+| isRanged | off | on | off |
+| **color** | **red** | **red** | **red** (all red, see decision D-03) |
+| shape | (distinct) | (distinct) | (distinct) |
+| label | wolf | archer | tank |
 
-3. Na obiekcie z **`RaidConfig`** (z Sekcji A): wypełnij **`mixSchedule`** (wagi typów per raid# — np. raid 1: dużo wilków; późniejsze: + łucznicy/tanki), ustaw **`fallbackType`** (np. Wilk) + pola budżetu (domyślne OK).
-4. Dodaj GameObject z komponentem **`RaidScheduler`** (auto-raid; grace ~3 dni).
+3. On the object with **`RaidConfig`** (from Section A): fill in **`mixSchedule`** (per-raid type weights, e.g. raid 1: mostly wolves; later raids: plus archers/tanks), set **`fallbackType`** (e.g. Wolf) plus the budget fields (defaults are fine).
+4. Add a GameObject with the **`RaidScheduler`** component (auto-raid; grace period about 3 days).
 
-### 🧪 TESTY
-| # | Co zrobić | Oczekiwane |
+### TESTS
+| # | Do this | Expected |
 |---|-----------|------------|
-| E-1 | „Wywołaj najazd" | Spawnują się **czerwone wrogowie różnych kształtów** + napis nad każdym (wilk/łucznik/tank) |
-| E-2 | Obserwuj | Wilk wyraźnie **szybszy**, tank **wolniejszy + więcej HP** |
-| E-3 | `N` kilka dni → raid | Budżet rośnie → **więcej/cięższych** wrogów |
-| E-4 | Poczekaj od startu (~dzień 4, skróć dni) | **Auto-raid** startuje sam; manualny przycisk dalej działa |
-| E-5 | Raid podczas Suszy | Odroczony (EVT-06) |
+| E-1 | "Trigger raid" | **Red enemies of different shapes** spawn, each with a label above it (wolf/archer/tank) |
+| E-2 | Watch them | The wolf is noticeably **faster**, the tank is **slower with more HP** |
+| E-3 | Press `N` a few days, then raid | The budget grows, giving **more/heavier** enemies |
+| E-4 | Wait from the start (about day 4, shorten days for testing) | **Auto-raid** starts on its own; the manual button still works |
+| E-5 | Raid during a Drought | Deferred (EVT-06) |
 
-> ⚠️ Bez stworzenia assetów + wpisania `mixSchedule` raid użyje pojedynczego fallbacku (HP=20) — zadziała, ale bez dywersyfikacji. Łucznik na razie biega w melee (strzelanie = Sekcja G/Phase 9).
+> Without creating the assets and filling in `mixSchedule`, the raid falls back to a single enemy type (HP=20); it still works, just without variety. The archer currently fights in melee for now (shooting is Section H/Phase 9).
 
-# SEKCJA F — Phase 12: Trening wojowników 🟡 WYMAGA SETUPU (panel UI)
+# SECTION F: Phase 12, Warrior training - REQUIRES SETUP (UI panel)
 
-**Co to daje:** klik Koszary → **Trenuj** → płacisz chleb → **pasek postępu** (~10s, pauzuje nocą) → poziom Koszar +1 (max 3). Wojownicy tych Koszar mają wyższe HP/dmg (L1→50/10, L2→60/12, L3→75/15) + label L1/L2/L3. Koszt **rośnie** (3 → 6 chleba). Poziom = cecha Koszar (świeżo zrekrutowani/wyleczeni dostają aktualny).
+**What this adds:** click the Barracks, then **Train**, pay bread, and a **progress bar** runs (about 10s, pauses at night); Barracks level +1 (max 3). Warriors from that Barracks get higher HP/damage (L1 -> 50/10, L2 -> 60/12, L3 -> 75/15) plus an L1/L2/L3 label. Cost **increases** (3 to 6 bread). The level is a property of the Barracks (freshly recruited or healed warriors get the current level).
 
-### ⚙️ SETUP (w panelu Koszar z Sekcji Phase 4)
-1. Odśwież Unity (nowe `KoszaryTraining.cs`, `WarriorLabel.cs`; Console 0 błędów).
-2. W panelu Koszar dodaj: przycisk **„Trenuj"** (obok Rekrutuj/Flaga) → pole `trainButton`; **Image (Type=Filled)** pasek postępu → `trainingProgressBar`; **TMP** koszt/poziom → `trainingInfoText`. (onClick wiąże się w kodzie.)
-3. *(Label L1-3)* — dodaj `WarriorLabel` na prefab wojownika, lub zostaw (opcjonalne dla testu).
+### SETUP (in the Barracks panel from the Phase 4 section)
+1. Refresh Unity (new `KoszaryTraining.cs`, `WarriorLabel.cs`; Console 0 errors).
+2. In the Barracks panel add: a **"Train"** button (next to Recruit/Flag), wired to `trainButton`; a **filled-type Image** progress bar, wired to `trainingProgressBar`; a **TMP** cost/level label, wired to `trainingInfoText`. (onClick is wired in code.)
+3. *(L1-3 label)* add `WarriorLabel` to the warrior prefab, or skip it (optional for testing).
 
-### 🧪 TESTY
-| # | Co zrobić | Oczekiwane |
+### TESTS
+| # | Do this | Expected |
 |---|-----------|------------|
-| F-1 | Wybierz Koszary | panel pokazuje „Trenuj" + „Koszt: 3 chleba" |
-| F-2 | Miej ≥3 chleba, klik Trenuj | chleb −3, **pasek wypełnia się ~10s** |
-| F-3 | W trakcie naciśnij `N` (noc) | pasek **staje**; świt → wznawia od zapisanego % |
-| F-4 | Po ukończeniu | „Poziom 2", wojownicy mają wyższe HP/dmg, label L2 |
-| F-5 | 2. trening | koszt **6 chleba** (eskalacja) |
-| F-6 | Poziom 3 | przycisk **disabled** („Maks. poziom") |
-| F-7 | Brak chleba | disabled / log „Brak chleba na trening" |
-| F-8 | Raid po treningu | wojownicy deployują **silniejsi** (poziom z Koszar) |
+| F-1 | Select the Barracks | the panel shows "Train" plus "Cost: 3 bread" |
+| F-2 | Have 3+ bread, click Train | bread -3, **the bar fills over about 10s** |
+| F-3 | Press `N` (night) mid-training | the bar **pauses**; it resumes from the saved % at dawn |
+| F-4 | After it completes | "Level 2", warriors have higher HP/damage, label L2 |
+| F-5 | Second training run | cost is **6 bread** (escalation) |
+| F-6 | Level 3 | button is **disabled** ("Max level") |
+| F-7 | No bread | disabled / log "Not enough bread to train" |
+| F-8 | Raid after training | deployed warriors are **stronger** (Barracks level) |
 
-# SEKCJA G — Phase 6: Cywile hide/defend 🟢 DO ZROBIENIA
+# SECTION G: Phase 6, Civilian hide/defend - TO DO
 
-**Co to daje:** podczas raidu cywile reagują — gdy żyje ≥1 wojownik **chowają się** (idą do domów, produkcja stoi); gdy **brak wojowników** (lub ostatni padnie) **wychodzą bronić** (słabsi: 20HP/3dmg, bez flagi). Po raidzie wracają do pracy; polegli → „Ranni" (leczenie z Phase 4.1).
+**What this adds:** during a raid civilians react: while at least 1 warrior is alive they **hide** (go home, production halts); with **no warriors** (or once the last one falls) they **come out to fight** (weaker: 20HP/3dmg, no flag). After the raid they return to work; casualties become "Wounded" (healed per Phase 4.1).
 
-### ⚙️ SETUP
-1. Odśwież Unity (nowe `CivilianRaidController.cs`, `CivilianDefenderAI.cs`; Console 0 błędów).
-2. Dodaj pusty GameObject **`CivilianRaidController`** → Add Component `CivilianRaidController` (singleton; bez dodatkowego wiringu).
+### SETUP
+1. Refresh Unity (new `CivilianRaidController.cs`, `CivilianDefenderAI.cs`; Console 0 errors).
+2. Add an empty GameObject **`CivilianRaidController`**, add the `CivilianRaidController` component (singleton; no additional wiring).
 
-### 🧪 TESTY (potrzebne: Dom z cywilami, budynek produkcyjny, ewentualnie Koszary)
-| # | Scenariusz | Oczekiwane |
+### TESTS (needs: a House with civilians, a production building, ideally a Barracks)
+| # | Scenario | Expected |
 |---|-----------|------------|
-| G-1 (A) | **≥1 wojownik** w Koszarach + raid | Cywile **idą do domów** (chowają się); produkcja **staje** na czas raidu |
-| G-2 (B) | **0 wojowników** (brak Koszar/rekrutacji) + raid | Cywile **wychodzą walczyć** (słabsi, bez flagi) z najbliższym wrogiem |
-| G-3 (C) | Raid z wojownikami → **ostatni wojownik ginie** | Cywile w tym momencie **wychodzą bronić** |
-| G-4 | Koniec raidu | Cywile-obrońcy **wracają do pracy**; produkcja wznawia |
-| G-5 | Cywil-obrońca ginie | „Ranni" rośnie; po wyleczeniu (Phase 4.1) wraca do puli |
+| G-1 (A) | **1+ warrior** in the Barracks plus a raid | Civilians **go home** (hide); production **halts** for the raid |
+| G-2 (B) | **0 warriors** (no Barracks/recruitment) plus a raid | Civilians **come out to fight** (weaker, no flag) against the nearest enemy |
+| G-3 (C) | Raid with warriors, then the **last warrior dies** | Civilians **come out to defend** at that point |
+| G-4 | Raid ends | Defending civilians **return to work**; production resumes |
+| G-5 | A defending civilian dies | "Wounded" increases; after healing (Phase 4.1) they return to the pool |
 
-> ⚠️ Wymaga `CivilianRaidController` w scenie. Sekcje A-G razem = pełna pętla osady pod presją (ekonomia + dzień/noc + raid + wojownicy + flaga + cywile).
+> Requires `CivilianRaidController` in the scene. Sections A-G together form the full settlement-under-pressure loop (economy plus day/night plus raid plus warriors plus flag plus civilians).
 
-# SEKCJA H — Phase 9: Ranged łucznicy 🟢 DO ZROBIENIA
+# SECTION H: Phase 9, Ranged archers - TO DO
 
-**Co to daje:** wrogowie-łucznicy (typ z Phase 8, `isRanged`) **strzelają z dystansu** zamiast wchodzić w zwarcie — podchodzą na ~4 komórki, zatrzymują się i strzelają (instant hit + **linia LineRenderer ~0.3s**); cel = najbliższy obrońca w zasięgu, inaczej Cytadela. Miecznik/wilk dalej szarżują w melee.
+**What this adds:** enemy archers (the type from Phase 8, `isRanged`) **shoot from range** instead of closing to melee; they approach to about 4 cells, stop, and fire (instant hit plus a **LineRenderer line for about 0.3s**); the target is the nearest defender in range, otherwise the Citadel. Swordsmen/wolves still charge into melee.
 
-### ⚙️ SETUP
-1. Odśwież Unity (nowy `RangedAttack.cs`; Console 0 błędów).
-2. **Wymaga assetu Łucznika z Sekcji E** (`isRanged=true`, `attackRange≈4`, `attackInterval≈2`) w `RaidConfig.mixSchedule` (żeby raid go losował).
-3. *(opcjonalnie)* przypisz `shotLineMaterial` na EnemyAI/RangedAttack (inaczej fallback `Sprites/Default`); opcjonalny `impactPrefab` (particle trafienia).
+### SETUP
+1. Refresh Unity (new `RangedAttack.cs`; Console 0 errors).
+2. **Requires the Archer asset from Section E** (`isRanged=true`, `attackRange` about 4, `attackInterval` about 2) to be present in `RaidConfig.mixSchedule` (so the raid can roll it).
+3. *(optional)* assign `shotLineMaterial` on EnemyAI/RangedAttack (otherwise it falls back to `Sprites/Default`); optional `impactPrefab` (hit particle effect).
 
-### 🧪 TESTY
-| # | Co zrobić | Oczekiwane |
+### TESTS
+| # | Do this | Expected |
 |---|-----------|------------|
-| H-1 | Raid z łucznikami (typ z Sekcji E) | Łucznik **podchodzi na ~4 komórki i zatrzymuje się** (nie wchodzi w zwarcie) |
-| H-2 | Łucznik strzela | **Linia ~0.3s** między łucznikiem a celem; HP celu (obrońca/Cytadela) maleje |
-| H-3 | Brak obrońcy w zasięgu | Łucznik strzela w **Cytadelę** (gdy w zasięgu) |
-| H-4 | Miecznik/wilk obok | Dalej **szarżują w melee** (kontrast — bez zmian) |
-| H-5 | Cel ginie | Łucznik **przecelowuje** na następny (brak błędu) |
+| H-1 | A raid with archers (type from Section E) | The archer **approaches to about 4 cells and stops** (does not enter melee) |
+| H-2 | The archer fires | A **line for about 0.3s** appears between archer and target; the target's HP (defender/Citadel) drops |
+| H-3 | No defender in range | The archer fires at the **Citadel** (if it is in range) |
+| H-4 | A swordsman/wolf nearby | Still **charges into melee** (contrast case, unchanged) |
+| H-5 | The target dies | The archer **retargets** the next one (no errors) |
 
-> ⚠️ Linia różowa = brak materiału → przypisz `shotLineMaterial` lub zostaw fallback. Ranged ma tylko wróg (gracz nie — to v2).
+> A pink line means a missing material; assign `shotLineMaterial` or leave the fallback. Ranged combat currently only applies to enemies (player-side ranged is a v2 item).
 
-# SEKCJA I — Phase 7: UI raidu + Game Over 🟡 WYMAGA SETUPU (UI-heavy)
+# SECTION I: Phase 7, Raid UI + Game Over - REQUIRES SETUP (UI-heavy)
 
-**Co to daje:** pełen UX raidu — pasek HP nad Cytadelą, liczniki Wrogowie/Obrońcy, ostrzeżenie „NADCIĄGA NAJAZD! Xs", wpisy w GameLog, oraz ekran **Game Over** (Restart / Powrót do menu) przy HP Cytadeli = 0. Wszystko jako **osobne komponenty** (HUDController nietknięty).
+**What this adds:** the full raid UX: an HP bar above the Citadel, Enemies/Defenders counters, a "RAID INCOMING! Xs" warning, GameLog entries, and a **Game Over** screen (Restart / Back to menu) when Citadel HP reaches 0. All of this is built from **separate components** (HUDController stays untouched).
 
-### ⚙️ SETUP (5 komponentów — podpinasz w scenie; pełne kroki: `07-MANUAL-CHECKLIST.md`)
-1. Odśwież Unity (5 nowych `.cs`; Console 0 błędów).
-2. **CitadelHealthBar** → na GameObject Cytadeli (Health auto-find, offset ~(0,1.5,0)).
-3. **RaidCounterDisplay** → TMP w HUD „Wrogowie: N | Obrońcy: M" + pole `root`.
-4. **RaidWarningDisplay** → duży wyśrodkowany TMP + `root` (countdown).
-5. **RaidLogReporter** → dowolny manager GO; pole `citadelHealth`.
-6. **GameOverPanel** → fullscreen Canvas (ciemne tło + tekst + 2 przyciski „Restart scenariusza"/„Powrót do menu"); podepnij `panelRoot`, `sceneLoader`, onClick → `OnClickRestart`/`OnClickMenu`. `menuSceneName="MainMenu"` (już w Build Settings).
+### SETUP (5 components, wire them into the scene; full steps in `07-MANUAL-CHECKLIST.md`)
+1. Refresh Unity (5 new `.cs` files; Console 0 errors).
+2. **CitadelHealthBar**: add to the Citadel GameObject (Health auto-found, offset about (0,1.5,0)).
+3. **RaidCounterDisplay**: a TMP label in the HUD "Enemies: N | Defenders: M" plus a `root` field.
+4. **RaidWarningDisplay**: a large centered TMP plus `root` (countdown).
+5. **RaidLogReporter**: on any manager GameObject; wire the `citadelHealth` field.
+6. **GameOverPanel**: a fullscreen Canvas (dark background plus text plus 2 buttons, "Restart scenario"/"Back to menu"); wire `panelRoot`, `sceneLoader`, onClick to `OnClickRestart`/`OnClickMenu`. `menuSceneName="MainMenu"` (already in Build Settings).
 
-### 🧪 TESTY
-| # | Co zrobić | Oczekiwane |
+### TESTS
+| # | Do this | Expected |
 |---|-----------|------------|
-| I-1 | Raid start | Wyśrodkowane „NADCIĄGA NAJAZD! Xs" odlicza → znika przy spawnie |
-| I-2 | Podczas raidu | Liczniki Wrogowie/Obrońcy live; znikają po raidzie |
-| I-3 | Cytadela bita | Pasek HP nad Cytadelą maleje |
-| I-4 | GameLog | „Najazd rozpoczęty!", „Cytadela zagrożona!" (<50%), „Najazd odparty!" |
-| I-5 | HP Cytadeli = 0 | **Game Over** panel, gra zamrożona; Restart przeładowuje, Menu → MainMenu |
-| I-6 | regresja | HUDController (zasoby/pop/morale) działa jak wcześniej |
+| I-1 | Raid starts | Centered "RAID INCOMING! Xs" counts down, then disappears once enemies spawn |
+| I-2 | During the raid | Enemies/Defenders counters update live; they disappear after the raid |
+| I-3 | Citadel takes damage | The HP bar above the Citadel drops |
+| I-4 | GameLog | "Raid started!", "Citadel under threat!" (below 50%), "Raid repelled!" |
+| I-5 | Citadel HP = 0 | The **Game Over** panel shows, the game freezes; Restart reloads, Menu goes to MainMenu |
+| I-6 | Regression | HUDController (resources/population/morale) works as before |
 
-# SEKCJA J — Phase 11: Rutyna nocna (residual) 🟢 DO ZROBIENIA
+# SECTION J: Phase 11, Night routine (residual) - TO DO
 
-**Co to daje:** domknięcie integracji noc↔raid. Raid **wygrywa** z rutyną dnia/nocy: wojownicy wychodzą bronić nawet w nocy, cywile NIE idą do pracy o świcie w trakcie raidu, a gdy raid kończy się **w nocy** — wszyscy idą **spać** (nie do pracy). *(Większość rutyny dom↔praca była już w Sekcji B/4.2 — to tylko cienkie sklejenie.)*
+**What this adds:** closing the integration gap between night and raids. A raid **overrides** the normal day/night routine: warriors deploy to defend even at night, civilians do NOT go to work at dawn while a raid is in progress, and if a raid ends **at night**, everyone goes **to sleep** (not to work). *(Most of the home/work routine was already covered in Section B/4.2; this is just a thin integration layer.)*
 
-### ⚙️ SETUP
-- Brak nowego — używa istniejących systemów (DayNightCycle, SettlerRegistry, RaidEvent, CivilianRaidController). Tylko **odśwież Unity** (Console 0 błędów).
+### SETUP
+- Nothing new; this uses existing systems (DayNightCycle, SettlerRegistry, RaidEvent, CivilianRaidController). Just **refresh Unity** (Console 0 errors).
 
-### 🧪 TESTY
-| # | Co zrobić | Oczekiwane |
+### TESTS
+| # | Do this | Expected |
 |---|-----------|------------|
-| J-1 | Raid **w nocy** (z wojownikami) | Wojownicy wychodzą/bronią (nie śpią); cywile zostają w domach |
-| J-2 | Świt **w trakcie** raidu | Cywile **NIE** idą do pracy; produkcja dalej stoi; wojownicy bronią |
-| J-3 | Raid kończy się **w nocy** | Wszyscy idą **spać** (cywile do domów, wojownicy do Koszar) — nie do pracy |
-| J-4 | Raid kończy się **w dzień** | Cywile **wracają do pracy**; produkcja wznawia |
-| J-5 | Raid w nocy, **0 wojowników** | Cywile wychodzą bronić mimo nocy |
+| J-1 | A raid **at night** (with warriors) | Warriors deploy/defend (they do not sleep); civilians stay home |
+| J-2 | Dawn **during** a raid | Civilians do **NOT** go to work; production stays halted; warriors keep defending |
+| J-3 | A raid ends **at night** | Everyone goes **to sleep** (civilians home, warriors to the Barracks), not to work |
+| J-4 | A raid ends **during the day** | Civilians **return to work**; production resumes |
+| J-5 | A raid at night with **0 warriors** | Civilians come out to defend despite it being night |
 
-# SEKCJA K — Phase 13: Balans + Integracja 🟢 FINAŁ
+# SECTION K: Phase 13, Balance + integration - FINAL
 
-**Co to daje:** wszystkie staty są tunable (SerializeField / EnemyData / poziomy), day-length ma jedno źródło prawdy, B1 (placement 2×2) naprawione. Tu robisz **wielki test integracyjny** całej gry naraz + stroisz liczby.
+**What this adds:** every stat is tunable (SerializeField / EnemyData / levels), day length has a single source of truth, and B1 (2x2 placement) is fixed. This is where you run the **big integration test** of the whole game at once and tune the numbers.
 
-### ⚙️ SETUP
-- Nic nowego — to faza testowa. Wymaga, żeby wcześniejsze sekcje (zwłaszcza **E** — assety EnemyData) były zrobione.
+### SETUP
+- Nothing new; this is a test phase. Requires the earlier sections (especially **E**, the EnemyData assets) to be done.
 
-### 🧪 SCENARIUSZE INTEGRACYJNE (pełne kroki: `13-MANUAL-CHECKLIST.md`)
-| # | Scenariusz | Sprawdzasz |
+### INTEGRATION SCENARIOS (full steps in `13-MANUAL-CHECKLIST.md`)
+| # | Scenario | What to check |
 |---|-----------|-----------|
-| S1 | Raid w dzień, 3 wojowników L1, mieszani wrogowie | pełna pętla działa, FPS≥30 |
-| S2 | Raid w nocy | wojownicy budzą się/bronią, cywile śpią w domach |
-| S3 | Raid bez wojowników | cywile bronią (słabsi) |
-| S4 | Raid z wojownikami L3 | widoczna różnica vs S1 (trening działa) |
-| S5 | Auto-raid (grace ~3 dni) | sam startuje + eskaluje budżetem |
-| S6 | Raid podczas Suszy | zablokowany (EVT-06) |
-| EC-1 | 2×2 budynek na Cytadelę | czerwony ghost + odrzucone (B1) |
-| EC-3 | 30+ jednostek | FPS≥30 |
-| EC-4 | Wiele assign/raid/leczenie | liczniki == fizyczne jednostki (brak desyncu) |
+| S1 | Daytime raid, 3 L1 warriors, mixed enemies | the full loop works, FPS >= 30 |
+| S2 | Nighttime raid | warriors wake up/defend, civilians sleep at home |
+| S3 | Raid with no warriors | civilians defend (weaker) |
+| S4 | Raid with L3 warriors | a visible difference vs S1 (training works) |
+| S5 | Auto-raid (grace period about 3 days) | starts on its own and escalates the budget |
+| S6 | Raid during a Drought | blocked (EVT-06) |
+| EC-1 | 2x2 building on the Citadel | red ghost preview plus rejection (B1) |
+| EC-3 | 30+ units | FPS >= 30 |
+| EC-4 | Many assign/raid/heal cycles | counters match physical units (no desync) |
 
-### Strojenie (knoby — tabela w `13-MANUAL-CHECKLIST.md`)
-EnemyData (per typ), Warrior `baseMaxHP/baseDamage`+`levelMultiplier`, Civilian HP/dmg, DayNightCycle dur., RaidConfig budżet/mix, RaidScheduler grace/interval, HealingManager rates, KoszaryTraining `trainDuration`/`trainCostPerLevel`. Wszystko bez recompile.
-
----
-
-# ✅ MILESTONE „Defense Loop" — KOMPLETNY (kod)
-
-**Wszystkie 14 faz zmergowane na `master`.** Kolejność robienia w Unity (każda sekcja = setup + testy powyżej):
-**A** raid-spine → **B** osadnicy → **C** wojownicy → **D** flaga → **E** typy wrogów *(assety!)* → **F** trening → **G** cywile → **H** ranged → **I** UI+GameOver → **J** rutyna nocna → **K** balans/integracja.
-
-**Najpierw zrób (blokujące):** ⚠️ **kompilacja** (odśwież Unity, wklej mi błędy jeśli są — agenci nie mieli dotnet) → potem **Sekcja E assety EnemyData** (bez nich raid = pojedynczy fallback) → reszta wiring scen.
-
-**Nieoczywiste decyzje (do akceptacji):** auto-raid jest **dniowy** (grace 3 dni), nie „60-120s"; Miecznik **30/7** (nie 35/8); flaga rally + fizyczni osadnicy + Szpital to rozszerzenia ponad pierwotny plan (Twoja wizja).
+### Tuning (knobs, see the table in `13-MANUAL-CHECKLIST.md`)
+EnemyData (per type), Warrior `baseMaxHP/baseDamage` plus `levelMultiplier`, Civilian HP/damage, DayNightCycle durations, RaidConfig budget/mix, RaidScheduler grace/interval, HealingManager rates, KoszaryTraining `trainDuration`/`trainCostPerLevel`. All tunable without a recompile.
 
 ---
 
-## 🗺️ Co dalej (kolejność lądowania) — ✅ WSZYSTKO ZMERGOWANE
+# MILESTONE "Defense Loop": COMPLETE (code)
 
-1. **Teraz:** Sekcja A (raid-spine) — możesz testować.
-2. **Wkrótce:** 4.2 fundament (Sekcja B) → potem 05-02 (wojownicy wychodzą + flaga rally), 05-03.
-3. **Równolegle planowane:** 8 (typy wrogów + auto-raid), 12 (trening).
-4. **Potem:** 6 (cywile), 7 (UI raidu + Game Over), 9 (ranged), 11 (residual), 13 (balans).
+**All 14 phases are merged into `master`.** Recommended order for the Unity work (each section is setup plus tests, above):
+**A** raid spine -> **B** settlers -> **C** warriors -> **D** flag -> **E** enemy types *(assets!)* -> **F** training -> **G** civilians -> **H** ranged -> **I** UI+GameOver -> **J** night routine -> **K** balance/integration.
 
-Każda sekcja dostanie tu swoje ⚙️ SETUP + 🧪 TESTY zanim ją odpalę do testów. Jak coś nie gra — wklej Console/opis, poprawiam.
+**Do this first (blocking):** **compile** (refresh Unity, paste back any errors; the agents did not have a dotnet toolchain available), then **Section E's EnemyData assets** (without them the raid falls back to a single type), then the rest of the scene wiring.
+
+**Non-obvious decisions (for your sign-off):** auto-raid is **day-based** (3 day grace period), not "60-120s"; the Swordsman is **30/7** (not 35/8); the rally flag, physical settlers, and Hospital are extensions beyond the original plan (your design call).
+
+---
+
+## What's next (landing order): ALL MERGED
+
+1. **Now:** Section A (raid spine), ready to test.
+2. **Soon:** the 4.2 foundation (Section B), then 05-02 (warriors deploy plus rally flag), 05-03.
+3. **Planned in parallel:** 8 (enemy types plus auto-raid), 12 (training).
+4. **Then:** 6 (civilians), 7 (raid UI plus Game Over), 9 (ranged), 11 (residual), 13 (balance).
+
+Each section gets its own SETUP and TESTS here before it is ready to try. If something does not work, paste the Console output/a description and it will get fixed.

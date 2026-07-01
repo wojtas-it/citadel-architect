@@ -1,327 +1,327 @@
-# Citadel Architect — Przegląd gry (stan na 2026-06-10)
+# Citadel Architect: Game Overview (state as of 2026-06-10)
 
-Dokument referencyjny dla zespołu (Filip + Piotr). Opisuje **wszystkie mechaniki, klawisze debug i stan
-implementacji** po integracji na `master` (commit `25a7e11`). `master == piotr/dev` (zawiera P1–P7 + cele/
-zdarzenia + zapis/wczytywanie + sprite'y/animacje jednostek).
+Reference document for the team (Filip + Piotr). Describes **all mechanics, debug keys, and implementation
+state** after integration into `master` (commit `25a7e11`). `master == piotr/dev` (contains P1-P7 plus
+objectives/events plus save/load plus unit sprites/animations).
 
-> **Uwaga o liczbach:** wartości liczbowe (efekty zdarzeń, nagrody/kary, tempa, koszty) to **placeholdery**
-> do strojenia. Większość to `[SerializeField]` w odpowiednim managerze (do zmiany w Inspectorze) lub stałe
-> w kodzie. Sekcja każdej mechaniki podaje gdzie szukać.
-
----
-
-## 1. Czym jest gra i cel rozgrywki
-
-Izometryczny (2:1) city-builder w Unity (C#, klasyczny MonoBehaviour). Gracz zarządza kolonią: stawia
-budynki na siatce, prowadzi łańcuchy produkcyjne i **broni Cytadeli przed najazdami**.
-
-**Cel pojedynczej rozgrywki:** PRZETRWAĆ do finału (domyślnie **365 dni = 1 rok**). Po drodze pojawiają się
-**cele-zadania** (z karami za niewykonanie) i **zdarzenia losowe**. Presja jest dwojaka — **ekonomiczna**
-(produkcja, zima, morale) i **militarna** (raidy).
-
-**Dwa niezależne warunki PRZEGRANEJ (OR):**
-- HP **Cytadeli spada do 0**, lub
-- **Morale spada do 0**.
-
-**ZWYCIĘSTWO:** dotrwanie do dnia docelowego (`targetDays`, domyślnie 365). Scenariusz „piaskownica"
-(Prototyp) = brak limitu (gra bez końca).
+> **Note on numbers:** numeric values (event effects, rewards/penalties, rates, costs) are **placeholders**
+> meant for tuning. Most are `[SerializeField]` on the relevant manager (editable in the Inspector) or
+> constants in code. Each mechanic's section notes where to look.
 
 ---
 
-## 2. Czas, pory dnia, prędkość
+## 1. What the game is and the goal
 
-| Element | Wartość | Gdzie |
+Isometric (2:1) city-builder in Unity (C#, classic MonoBehaviour). The player manages a colony: places
+buildings on a grid, runs production chains, and **defends the Citadel from raids**.
+
+**Goal of a single playthrough:** SURVIVE until the end (default **365 days = 1 year**). Along the way,
+**objectives** (with penalties for failure) and **random events** appear. The pressure is twofold:
+**economic** (production, winter, morale) and **military** (raids).
+
+**Two independent LOSS conditions (OR):**
+- Citadel HP **drops to 0**, or
+- **Morale drops to 0**.
+
+**VICTORY:** surviving to the target day (`targetDays`, default 365). The "sandbox" scenario
+(Prototype) has no limit (endless game).
+
+---
+
+## 2. Time, time of day, speed
+
+| Element | Value | Where |
 |---|---|---|
-| Długość dnia | **150 s** | `DayNightCycle.dayDuration` |
-| Długość nocy | **30 s** | `DayNightCycle.nightDuration` |
-| Licznik dni | „Dzień X / 365" (góra-środek) | `DayProgressHUD` |
-| Prędkość gry | **x1 / x2 / x4** (prawy górny róg) | `GameSpeedController` (Time.timeScale) |
-| Pauza | przycisk **II** → ekran „PAUZA" + „Wznów" + „Zapisz grę" | `GameSpeedController` |
+| Day length | **150 s** | `DayNightCycle.dayDuration` |
+| Night length | **30 s** | `DayNightCycle.nightDuration` |
+| Day counter | "Day X / 365" (top center) | `DayProgressHUD` |
+| Game speed | **x1 / x2 / x4** (top right) | `GameSpeedController` (Time.timeScale) |
+| Pause | **II** button opens "PAUSED" plus "Resume" plus "Save game" | `GameSpeedController` |
 
-- Noc: **produkcja stoi**, osadnicy wracają do domów (chyba że trwa raid).
-- Czas zatrzymuje się naturalnie przy pauzie (Time.timeScale=0) — wszystkie systemy używają `Time.deltaTime`.
+- At night: **production halts**, settlers return home (unless a raid is in progress).
+- Time naturally stops on pause (Time.timeScale = 0); all systems use `Time.deltaTime`.
 
 ---
 
-## 3. Rok i pory roku (oś sezonowa — P3)
+## 3. Year and seasons (seasonal axis, P3)
 
-- Rok = **4 pory × 91 dni** (`SeasonManager.daysPerSeason = 91`).
-- Kolejność: **Wiosna → Lato → Jesień → Zima** (cyklicznie). Sezon wyliczany z numeru dnia + pory startowej.
-- Pora startowa zależy od scenariusza (patrz §15).
-- HUD: „Pora roku: …" (góra-środek; zima na niebiesko) — `SurvivalHUD`.
+- A year is **4 seasons x 91 days** (`SeasonManager.daysPerSeason = 91`).
+- Order: **Spring -> Summer -> Autumn -> Winter** (cyclic). The season is derived from the day number plus the starting season.
+- The starting season depends on the scenario (see section 15).
+- HUD: "Season: ..." (top center; winter shown in blue) via `SurvivalHUD`.
 
-**Zima (`SurvivalManager`, tick co świt):**
-- Każdy osadnik **je 1 chleb/dzień** (`breadPerSettlerPerDay`). Deficyt → **spadek morale proporcjonalny**
-  do braku (max `winterMaxDailyMoraleLoss = 15`/dzień przy zerze chleba).
-- Trzymaj zapas chleba na zimę → brak kary.
+**Winter (`SurvivalManager`, ticks every dawn):**
+- Each settler **eats 1 bread/day** (`breadPerSettlerPerDay`). A shortage causes a **morale drop proportional**
+  to the deficit (max `winterMaxDailyMoraleLoss = 15`/day at zero bread).
+- Stockpile bread before winter to avoid the penalty.
 
-**Pasywna odbudowa morale (każda pora):** gdy wszyscy zakwaterowani i najedzeni → **+2 morale/dzień**
+**Passive morale recovery (any season):** when everyone is housed and fed, **+2 morale/day**
 (`passiveRecoveryPerDay`).
 
 ---
 
-## 4. Zasoby i łańcuchy produkcyjne
+## 4. Resources and production chains
 
-Zasoby (`ResourceManager`): **drewno, kamień, zboże, mąka, chleb, jagody, piwo**.
+Resources (`ResourceManager`): **wood, stone, grain, flour, bread, berries, beer**.
 
-**Łańcuchy (budynek z wejściem → wyjściem, `ProductionBuilding`):**
-- **Piekarnia:** zboże → **chleb** (interval ~12 s; chleb robi się wolniej niż przybywa zboże).
-- **Browar:** jagody → **piwo** (interval ~14 s).
+**Chains (a building with an input to output, `ProductionBuilding`):**
+- **Bakery:** grain -> **bread** (interval ~12 s; bread is produced slower than grain arrives).
+- **Brewery:** berries -> **beer** (interval ~14 s).
 
-Surowce podstawowe zbierają budynki produkcyjne (Tartak=drewno, Kamieniołom=kamień, Pole Zboża=zboże,
-Zbieracze=jagody) — produkcja skaluje się z liczbą **aktywnych** pracowników.
+Base resources are gathered by production buildings (Sawmill = wood, Quarry = stone, Wheat Field = grain,
+Gatherers = berries); production scales with the number of **active** workers.
 
-HUD surowców: lewy górny róg (`HUDController` — drewno/kamień/zboże/mąka/chleb/jagody + populacja + morale).
-**Piwo** dokładane osobnym labelem (`SurvivalHUD`, lewy górny róg — bo HUDController jest nietykany, kodowanie
-Win-1250). *Jeśli piwo nachodzi na inne surowce → dostroić `anchoredPosition` w `SurvivalHUD`.*
+Resource HUD: top left corner (`HUDController`, wood/stone/grain/flour/bread/berries plus population and morale).
+**Beer** is added as a separate label (`SurvivalHUD`, top left) because `HUDController` is left untouched
+(Windows-1250 encoding). *If the beer label overlaps other resources, adjust `anchoredPosition` in `SurvivalHUD`.*
 
 ---
 
-## 5. Budynki
+## 5. Buildings
 
-Stawianie: wybór z menu → ghost (zielony=można, czerwony=nie) → LPM stawia, PPM anuluje (oprócz Cytadeli).
-Nie można budować na dziczy (las/góra). Koszty: drewno/kamień. Zwrot 50% przy rozbiórce.
+Placement: pick from the menu, see a ghost preview (green = valid, red = invalid), left click places, right click cancels (except the Citadel).
+Cannot build on wilderness (forest/mountain). Costs: wood/stone. 50% refund on demolition.
 
-| Budynek | Rola | Uwagi |
+| Building | Role | Notes |
 |---|---|---|
-| **Cytadela** | serce kolonii; ma HP, jest celem raidu | obowiązkowy 1. budynek, nie do rozbiórki, PPM nie anuluje stawiania |
-| **Dom** | populacja + mieszkania dla osadników | model: 1.–2. Dom = +0, każdy kolejny = +5 populacji |
-| **Tartak / Kamieniołom / Pole Zboża / Zbieracze** | produkcja surowców | wymagają pracowników |
-| **Piekarnia** | zboże → chleb | łańcuch |
-| **Browar** | jagody → piwo | łańcuch (2×2, drewno15/kamień10, 2 pracowników) |
-| **Karczma** | event „Świętuj" → boost morale | 2×2, drewno20/kamień15, bez pracowników (patrz §8) |
-| **Koszary** | rekrutacja wojowników + trening (poziomy) | wojownicy wystawiani podczas raidu |
-| **Szpital** | leczenie rannych (2× szybciej) | 2 łóżka pacjentów + 1 pracownik (patrz §10) |
+| **Citadel** | the colony's heart; has HP, is the raid target | mandatory first building, cannot be demolished, right click does not cancel its placement |
+| **House** | population plus housing for settlers | model: 1st-2nd House = +0, each subsequent House = +5 population |
+| **Sawmill / Quarry / Wheat Field / Gatherers** | resource production | require workers |
+| **Bakery** | grain -> bread | chain |
+| **Brewery** | berries -> beer | chain (2x2, wood 15/stone 10, 2 workers) |
+| **Tavern** | "Celebrate" event, morale boost | 2x2, wood 20/stone 15, no workers (see section 8) |
+| **Barracks** | warrior recruitment plus training (levels) | warriors are deployed during a raid |
+| **Hospital** | heals the wounded (2x faster) | 2 patient beds plus 1 worker (see section 10) |
 
 ---
 
-## 6. Populacja, osadnicy, pracownicy, role
+## 6. Population, settlers, workers, roles
 
-- **Populacja** (`PopulationManager`): `currentPopulation` (wolni), `usedPopulation` (przypisani),
-  `maxPopulation` (z budynków + bonus zdarzeń). Liczniki ról: Wojownicy / Robotnicy / Ranni.
-- **Fizyczni osadnicy** (`SettlerRegistry`): cywile na siatce, odtwarzani automatycznie pod liczniki
-  populacji (spawn/despawn). O świcie idą do pracy, o zmierzchu do domów.
-- **Przypisanie pracownika** (panel budynku, `WorkerSlots.AssignOne/UnassignOne`): konsumuje wolną
-  populację; produkcja rusza po dojściu osadnika (lub natychmiast, jeśli brak warstwy fizycznej).
-- **Bezdomni** (osadnik bez Domu): o zmierzchu **−2 morale za każdego** (`SettlerRegistry.homelessMoralePenalty`).
-  Postaw Dom → bezdomni od razu się zakwaterują.
-
----
-
-## 7. Morale (0–100)
-
-Globalne, `PopulationManager.morale`. **0 = przegrana.**
-
-**Spadki:** zima bez chleba; bezdomni o zmierzchu; niewykonane cele; negatywne zdarzenia (Pożar, Plaga,
-Zaraza, Śnieżyca).
-**Wzrosty:** pasywna odbudowa (+2/dzień gdy wszyscy pod dachem i najedzeni); ukończone cele;
-pozytywne zdarzenia (Kupiec/Przybysze nie dają morale, ale Łagodna pogoda +8); **Karczma „Świętuj"**.
+- **Population** (`PopulationManager`): `currentPopulation` (idle), `usedPopulation` (assigned),
+  `maxPopulation` (from buildings plus event bonuses). Role counters: Warriors / Workers / Wounded.
+- **Physical settlers** (`SettlerRegistry`): civilians on the grid, automatically reconciled to match the
+  population counters (spawn/despawn). At dawn they go to work, at dusk they go home.
+- **Assigning a worker** (building panel, `WorkerSlots.AssignOne/UnassignOne`): consumes idle
+  population; production starts once the settler arrives (or immediately if the physical layer is absent).
+- **Homeless** (a settler with no House): at dusk, **-2 morale per homeless settler** (`SettlerRegistry.homelessMoralePenalty`).
+  Place a House and the homeless are housed immediately.
 
 ---
 
-## 8. Karczma — „Świętuj" (P3)
+## 7. Morale (0-100)
 
-Kliknij Karczmę → panel z przyciskiem **„Świętuj"**: koszt **5 chleba + 3 piwa** → **+20 morale**,
-cooldown **3 dni** (`KarczmaPanel`). Wymusza ekonomię piwa (Browar) jako wsparcie morale.
+Global value, `PopulationManager.morale`. **0 = loss.**
+
+**Decreases:** winter without bread; homeless settlers at dusk; missed objectives; negative events (Fire, Rat Plague,
+Plague, Blizzard).
+**Increases:** passive recovery (+2/day when everyone is housed and fed); completed objectives;
+positive events (Trader/Newcomers give no morale, but Mild Weather gives +8); **Tavern "Celebrate"**.
 
 ---
 
-## 9. Najazdy / raidy (obrona)
+## 8. Tavern: "Celebrate" (P3)
 
-- **Harmonogram** (`RaidScheduler`): brak raidu w pierwszych dniach (grace ~3 dni), potem co kilka dni,
-  odstęp maleje z czasem. Tylko 1 zdarzenie aktywne naraz (raid blokuje inne eventy i odwrotnie).
-- **Spawn:** wrogowie wychodzą **z dziczy** (las/góra na obrzeżu mapy; `WildernessTerrain`), rozproszeni.
-- **Budżet siły** rośnie z numerem dnia (`RaidConfig`: bazowy HP 60 + 20/dzień). Mix typów wrogów rośnie
-  z numerem raidu.
-- **Obrona:** wojownicy z Koszar wystawiają się fizycznie na czas raidu (wracają po raidzie); cywile chowają
-  się lub bronią. Można ustawić flagę zbiórki (rally) dla Koszar.
-- **Cytadela** ma pasek HP (pojawia się na czas raidu). HP=0 → przegrana.
-- **Mapa:** 100×100 + obrzeże dziczy (grubość 8). Góry blokują ścieżki.
+Click the Tavern to open a panel with a **"Celebrate"** button: costs **5 bread + 3 beer** for **+20 morale**,
+with a **3 day** cooldown (`KarczmaPanel`). This creates demand for the beer economy (Brewery) as morale support.
 
-**Sprite'y/animacje jednostek (Filip):** jednostki mają 8-kierunkowe sprite'y + animacje chodzenia/ataku
-(`UnitVisualSet` + `Assets/Resources/UnitVisuals/*` + `Assets/Characters/*`). Typy wizualne: Villager,
+---
+
+## 9. Raids (defense)
+
+- **Schedule** (`RaidScheduler`): no raid for the first few days (grace period, about 3 days), then every few days,
+  with the interval shrinking over time. Only 1 event can be active at a time (a raid blocks other events and vice versa).
+- **Spawn:** enemies come **from the wilderness** (forest/mountain at the map edge; `WildernessTerrain`), spread out.
+- **Strength budget** grows with the day number (`RaidConfig`: base HP 60 + 20/day). The enemy type mix grows
+  with the raid number.
+- **Defense:** warriors from the Barracks are physically deployed for the duration of the raid (and return afterward); civilians
+  hide or fight. A rally flag can be set for the Barracks.
+- The **Citadel** has an HP bar (shown during raids). HP = 0 means a loss.
+- **Map:** 100x100 with a wilderness border (thickness 8). Mountains block paths.
+
+**Unit sprites/animations (Filip):** units have 8-direction sprites plus walk/attack animations
+(`UnitVisualSet` plus `Assets/Resources/UnitVisuals/*` and `Assets/Characters/*`). Visual types: Villager,
 Warrior, Archer, Swordsman, Wolf.
 
 ---
 
-## 10. Naprawa Cytadeli (P7)
+## 10. Citadel repair (P7)
 
-Kliknij Cytadelę → panel z **+Drewno / +Kamień** (`CitadelRepair`): każda jednostka surowca = +1 HP
-(proporcjonalnie). **Zablokowane podczas raidu.** `Health.Heal` nie wskrzesza Cytadeli z 0 HP.
+Click the Citadel to open a panel with **+Wood / +Stone** (`CitadelRepair`): each unit of resource gives +1 HP
+(proportionally). **Blocked during a raid.** `Health.Heal` does not revive the Citadel from 0 HP.
 
 ---
 
-## 11. Leczenie rannych (HealingManager)
+## 11. Healing the wounded (HealingManager)
 
-Gdy osadnik/wojownik zostaje **pokonany** w raidzie → staje się **rannym** (`PopulationManager.RegisterInjured`):
-**nie ma ciała na mapie i nic nie robi**, dopóki się nie wyleczy. Po wyleczeniu wraca do wolnej puli.
+When a settler/warrior is **defeated** in a raid, they become **wounded** (`PopulationManager.RegisterInjured`):
+**no body remains on the map and they do nothing** until healed. Once healed, they return to the idle pool.
 
-**Tempo leczenia zależy od miejsca:**
-| Miejsce | Tempo | Czas do pełni |
+**Healing rate depends on location:**
+| Location | Rate | Time to full |
 |---|---|---|
-| Szpital (z pracownikiem) | `hospitalRatePerDay = 1.0`/dzień | ~1 dzień (2× szybciej) |
-| Wolne łóżko w Domu | `homeRatePerDay = 0.5`/dzień | ~2 dni |
-| **Bezdomny** (brak wolnego łóżka) | `0.5 × homelessRateMultiplier(0.5)` = 0.25/dzień | ~4 dni (2× wolniej) |
+| Hospital (with a worker) | `hospitalRatePerDay = 1.0`/day | ~1 day (2x faster) |
+| A free bed in a House | `homeRatePerDay = 0.5`/day | ~2 days |
+| **Homeless** (no free bed) | `0.5 x homelessRateMultiplier(0.5)` = 0.25/day | ~4 days (2x slower) |
 
-Szpital: 2 łóżka pacjentów + 1 slot pracownika; bez pracownika leczy tylko w tempie domowym. Wolne łóżka
-liczone z `Building.HousingFree` (Domy). HUD: „Ranni w leczeniu: N • szpital X/Y • bezdomni M (2x wolniej)"
+Hospital: 2 patient beds plus 1 worker slot; without a worker it only heals at the home rate. Free beds
+are counted via `Building.HousingFree` (Houses). HUD: "Wounded in treatment: N, hospital X/Y, homeless M (2x slower)"
 (`HealingDisplay`).
 
 ---
 
-## 12. Cele dynamiczne (P4)
+## 12. Dynamic objectives (P4)
 
-`ObjectiveManager` (panel **CELE** z lewej, `ObjectiveHUD`). Cele pojawiają się **losowo** (pierwszy ~dzień 5,
-odstęp 12–22 dni, max 3 naraz), każdy ma **deadline** (8–16 dni) i wagę 1–3.
+`ObjectiveManager` (the OBJECTIVES panel on the left, `ObjectiveHUD`). Objectives appear **randomly** (the first around day 5,
+every 12-22 days after that, max 3 at once), each with a **deadline** (8-16 days) and a weight of 1-3.
 
-**Typy:** zasobowy („Zgromadź X drewna"), populacyjny („Osiągnij X osadników"), militarny („Miej X
-wojowników"), budowlany („Wybuduj: Dom/Tartak/Zbieracze/Piekarnia/Browar/Koszary").
+**Types:** resource ("Collect X wood"), population ("Reach X settlers"), military ("Have X
+warriors"), construction ("Build a: House/Sawmill/Gatherers/Bakery/Brewery/Barracks").
 
-- **Sukces w terminie:** **+morale (5×waga)** + zasoby (drewno 15×waga, kamień 10×waga).
-- **Niewykonanie (po deadline):** **−morale (6×waga)** — proporcjonalnie do wagi.
+- **Success within the deadline:** **+morale (5 x weight)** plus resources (wood 15 x weight, stone 10 x weight).
+- **Missed (past the deadline):** **-morale (6 x weight)**, proportional to the weight.
 
 ---
 
-## 13. Zdarzenia losowe (P4)
+## 13. Random events (P4)
 
-`RandomEventScheduler` odpala je losowo (co ~90–220 s czasu gry, od dnia 3, gdy wolny slot eventu), filtrując
-po sezonie. Każde pokazuje **baner** (`NotificationBanner`, góra-środek), a zdarzenia czasowe — **pasek
-odliczania** „Nazwa: Xs" (`ActiveEventHUD`).
+`RandomEventScheduler` fires them randomly (about every 90-220 s of game time, starting day 3, when the event slot is free), filtered
+by season. Each shows a **banner** (`NotificationBanner`, top center), and timed events show a **countdown
+bar** "Name: Xs" (`ActiveEventHUD`).
 
-| Zdarzenie | Typ | Efekt | Czas |
+| Event | Type | Effect | Duration |
 |---|---|---|---|
-| **Pożar** | − | −30 drewna, −5 morale | natychmiast |
-| **Plaga szczurów** | − | −25 zboża, −15 chleba | natychmiast |
-| **Śnieżyca** (tylko zima) | − | −10 morale, −10 chleba | ~30 s |
-| **Zaraza** | − | **cała produkcja (i zbiory) stoi**, −12 morale | ~45 s |
-| **Dzikie zwierzęta** | − | lekki raid wilków (skala 0.4 budżetu) | do pokonania |
-| **Urodzaj** (poza zimą) | + | +40 zboża, +25 jagód | natychmiast |
-| **Kupiec** | + | +20 drewna, +20 kamienia | natychmiast |
-| **Przybysze** | + | +3 populacji | natychmiast |
-| **Łagodna pogoda** | + | +8 morale | natychmiast |
+| **Fire** | negative | -30 wood, -5 morale | instant |
+| **Rat Plague** | negative | -25 grain, -15 bread | instant |
+| **Blizzard** (winter only) | negative | -10 morale, -10 bread | ~30 s |
+| **Plague** | negative | **all production (and gathering) halts**, -12 morale | ~45 s |
+| **Wild Animals** | negative | a light wolf raid (0.4x budget scale) | until defeated |
+| **Good Harvest** (non-winter) | positive | +40 grain, +25 berries | instant |
+| **Trader** | positive | +20 wood, +20 stone | instant |
+| **Newcomers** | positive | +3 population | instant |
+| **Mild Weather** | positive | +8 morale | instant |
 
-> **Susza** (istniała wcześniej) pauzuje **tylko zbiory** (zboże/jagody). **Zaraza** pauzuje **wszystko**.
-> Susza/najazd ręczny dostępne przyciskami tylko w scenariuszu Prototyp.
-
----
-
-## 14. Powiadomienia i HUD-y (self-bootstrap, własne Canvasy)
-
-- `NotificationBanner` — toast u góry (Good/zielony, Bad/czerwony, Info/żółty), reużyty przez cele i zdarzenia.
-- `ActiveEventHUD` — pasek aktywnego zdarzenia czasowego z odliczaniem.
-- `ObjectiveHUD` — panel CELE (lewa).
-- `SurvivalHUD` — pora roku (góra-środek) + piwo (lewy górny).
-- `DayProgressHUD` — „Dzień X / 365" (góra-środek).
-- Ekrany końca: `VictoryScreen` („WYGRAŁEŚ!"), `GameOverOverlay` („PRZEGRAŁEŚ!" — przy HP Cytadeli 0 LUB morale 0).
+> **Drought** (pre-existing) pauses **only gathering** (grain/berries). **Plague** pauses **everything**.
+> Manual Drought/raid buttons are only available in the Prototype scenario.
 
 ---
 
-## 15. Scenariusze + menu
+## 14. Notifications and HUDs (self-bootstrap, own Canvases)
 
-Menu główne (`MainMenuUI`, scena **MainMenu**) buduje się w kodzie — **4 karty scenariuszy**. Menu jest
-**persistent i odbudowuje się przy każdym wejściu** (także po grze) — zawsze widać nasze 4 scenariusze
-(stary ekran jest zakrywany).
+- `NotificationBanner`: a toast at the top (Good/green, Bad/red, Info/yellow), reused by objectives and events.
+- `ActiveEventHUD`: progress bar for the active timed event, with a countdown.
+- `ObjectiveHUD`: the OBJECTIVES panel (left side).
+- `SurvivalHUD`: season (top center) plus beer (top left).
+- `DayProgressHUD`: "Day X / 365" (top center).
+- End screens: `VictoryScreen` ("YOU WIN!"), `GameOverOverlay` ("YOU LOSE!", shown when Citadel HP hits 0 OR morale hits 0).
 
-| Scenariusz | Raid × | Start (drewno/kamień/zboże/chleb) | Pora startowa | Cel |
+---
+
+## 15. Scenarios and menu
+
+The main menu (`MainMenuUI`, scene **MainMenu**) is built in code, showing **4 scenario cards**. The menu is
+**persistent and rebuilds itself on every entry** (including after a game ends), so the 4 scenarios are
+always visible (the previous screen is covered).
+
+| Scenario | Raid x | Start (wood/stone/grain/bread) | Starting season | Goal |
 |---|---|---|---|---|
-| **Spokojna Dolina** | 0.6 | 100/80/60/20 | Wiosna | 365 dni |
-| **Surowa Zima** | 1.0 | 60/40/30/10 | **Zima** | 365 dni |
-| **Oblężenie** | 1.6 | 40/25/20/0 | Jesień | 365 dni |
-| **Prototyp** (piaskownica) | 1.0 | 50/30/20/0 | Wiosna | bez limitu + przyciski debug (susza/najazd) |
+| **Peaceful Valley** | 0.6 | 100/80/60/20 | Spring | 365 days |
+| **Harsh Winter** | 1.0 | 60/40/30/10 | **Winter** | 365 days |
+| **Siege** | 1.6 | 40/25/20/0 | Autumn | 365 days |
+| **Prototype** (sandbox) | 1.0 | 50/30/20/0 | Spring | no limit, plus debug buttons (drought/raid) |
 
-`ScenarioApplier` seeduje grę przy wejściu na GameScene (cel dni, intensywność raidów, zasoby, pora startowa).
-
----
-
-## 16. Zapis / wczytywanie (P6)
-
-- **Slot per scenariusz:** `save_{scenarioId}.json` w `Application.persistentDataPath`. Nowa gra na innym
-  scenariuszu **nie kasuje** zapisów pozostałych.
-- **Autozapis o świcie** (poza raidem, gdy gra trwa) + **ręczny** (przycisk „Zapisz grę" w pauzie; zablokowany
-  podczas raidu).
-- **Menu:** „Wznów" (aktywne gdy jest zapis wybranego scenariusza) wczytuje stan; „Nowa gra" przy istniejącym
-  zapisie pyta o **potwierdzenie nadpisania**.
-- **Zakres zapisu:** zasoby, dzień (→ sezon), cel dni, budynki (typ+pozycja+pracownicy+HP+poziom Koszar),
-  populacja+morale, cele, kadencja raidów. Jednostki najazdu **nietrwałe** (zapis tylko między raidami).
-  Wczytanie wznawia o świcie zapisanego dnia.
+`ScenarioApplier` seeds the game on entering GameScene (target days, raid intensity, resources, starting season).
 
 ---
 
-## 17. Klawisze debug (tylko w grze; pełna lista: `docs/DEBUG-KEYS.md`)
+## 16. Save / load (P6)
 
-| Klawisz | Akcja |
+- **One slot per scenario:** `save_{scenarioId}.json` in `Application.persistentDataPath`. Starting a new game
+  on a different scenario **does not erase** saves for other scenarios.
+- **Autosave at dawn** (outside of a raid, while the game is running) plus a **manual save** ("Save game" button while paused; blocked
+  during a raid).
+- **Menu:** "Resume" (active when a save exists for the selected scenario) loads the state; "New game" with an existing
+  save asks for **overwrite confirmation**.
+- **What is saved:** resources, day (hence season), target day, buildings (type, position, workers, HP, Barracks level),
+  population plus morale, objectives, raid cadence. Raid units are **not persistent** (saves only happen between raids).
+  Loading resumes at dawn of the saved day.
+
+---
+
+## 17. Debug keys (in-game only; full list: `docs/DEBUG-KEYS.md`)
+
+| Key | Action |
 |---|---|
-| **1 / 2 / 3** | spawn pod kursorem: Cywil / Wojownik / Wróg |
-| **N** | przeskocz porę dnia (dzień ↔ noc; świt = +1 dzień) |
-| **V** | wymuś ZWYCIĘSTWO |
-| **K** | wymuś PRZEGRANĄ (HP Cytadeli → 0) |
-| **O** | wymuś nowy CEL dynamiczny |
-| **P** | wymuś losowe ZDARZENIE (pomija gdy slot zajęty) |
-| **Z** | skok do dnia przed zimą (test zimy); potem **N×2** → zima o świcie |
+| **1 / 2 / 3** | spawn under the cursor: Civilian / Warrior / Enemy |
+| **N** | skip to the next time of day (day <-> night; dawn = +1 day) |
+| **V** | force VICTORY |
+| **K** | force LOSS (Citadel HP -> 0) |
+| **O** | force a new dynamic OBJECTIVE |
+| **P** | force a random EVENT (skipped if the slot is busy) |
+| **Z** | jump to the day before winter (winter testing); then **N x2** to enter winter at dawn |
 
 ---
 
-## 18. Architektura / wzorce (dla Filipa)
+## 18. Architecture / patterns (for Filip)
 
-- **Self-bootstrap PERSISTENT** + `SceneManager.sceneLoaded`: większość managerów/HUD-ów tworzy się sama
-  (`[RuntimeInitializeOnLoadMethod(AfterSceneLoad)]` + DontDestroyOnLoad), więc **nie wymagają wpinania w
-  scenę**. WAŻNE: `AfterSceneLoad` odpala **raz** (w MainMenu) — dlatego wszystko re-arm'uje się na każdym
-  `sceneLoaded` (inaczej znika po powrocie do menu / przy GameScene).
-- **Brak ECS/DOTS** — klasyczny MonoBehaviour. Brak `.asmdef` (jedna domyślna assembly).
-- **Singletony:** `ResourceManager`, `PopulationManager`, `GameEventSystem`, `DayNightCycle`, `GridManager`,
+- **Self-bootstrap PERSISTENT** plus `SceneManager.sceneLoaded`: most managers/HUDs create themselves
+  (`[RuntimeInitializeOnLoadMethod(AfterSceneLoad)]` plus DontDestroyOnLoad), so they **do not need to be wired into the
+  scene**. IMPORTANT: `AfterSceneLoad` fires **once** (in MainMenu), so everything re-arms on every
+  `sceneLoaded` event (otherwise it would disappear after returning to the menu or re-entering GameScene).
+- **No ECS/DOTS**: classic MonoBehaviour. No `.asmdef` (a single default assembly).
+- **Singletons:** `ResourceManager`, `PopulationManager`, `GameEventSystem`, `DayNightCycle`, `GridManager`,
   `SeasonManager`, `WinConditionManager`, `RaidConfig`, `HealingManager`, `SettlerRegistry`, `ScenarioManager`.
-- **Zdarzenia** (Strategy): `BaseGameEvent` + `GameEventSystem.StartEvent<T>()`; 1 aktywne naraz (raid/susza/
-  zdarzenia P4 dzielą slot).
-- **Kodowanie:** `HUDController.cs` jest Windows-1250 — **NIE edytować** (ryzyko mojibake). Nowe pliki = UTF-8
-  (polskie znaki OK w stringach UI).
-- **Unity 6 API:** używać `FindObjectsByType(FindObjectsSortMode.None)` / `FindFirstObjectByType`
-  (stare `FindObjectsOfType`/`FindObjectOfType` są deprecated).
+- **Events** (Strategy): `BaseGameEvent` plus `GameEventSystem.StartEvent<T>()`; 1 active at a time (raid/drought/
+  P4 events share the slot).
+- **Encoding:** `HUDController.cs` is Windows-1250; **do not edit it** (risk of mojibake). New files use UTF-8
+  (Polish characters are fine in UI strings).
+- **Unity 6 API:** use `FindObjectsByType(FindObjectsSortMode.None)` / `FindFirstObjectByType`
+  (the old `FindObjectsOfType`/`FindObjectOfType` are deprecated).
 
 ---
 
-## 19. Stan implementacji
+## 19. Implementation state
 
-**Gotowe i na masterze (`25a7e11`):**
-- P1 — czas/pory dnia, prędkość x1/x2/x4, pauza, warunek zwycięstwa (365 dni), ekran Victory.
-- P2 — mapa 100×100 + dzicz + spawn wrogów z dziczy.
-- P3 — pory roku, zimowa konsumpcja chleba → morale, pasywna odbudowa, Karczma, łańcuch piwa (Browar),
-  przegrana przy morale 0.
-- P4 — cele dynamiczne + zdarzenia losowe + baner powiadomień + pasek aktywnego zdarzenia.
-- P5 — scenariusze (4) + menu główne.
-- P6 — zapis/wczytywanie (slot per scenariusz, autozapis + ręczny, Wznów/Nowa gra).
-- P7 — naprawa Cytadeli.
-- Leczenie rannych (dom/szpital/bezdomny), naprawione warunki przegranej, menu po grze.
-- **Filip:** sprite'y 8-kierunkowe + animacje chodzenia/ataku jednostek.
+**Done and on master (`25a7e11`):**
+- P1: time/time of day, x1/x2/x4 speed, pause, victory condition (365 days), Victory screen.
+- P2: 100x100 map plus wilderness plus enemy spawn from the wilderness.
+- P3: seasons, winter bread consumption to morale, passive recovery, Tavern, beer chain (Brewery),
+  loss at 0 morale.
+- P4: dynamic objectives plus random events plus notification banner plus active event bar.
+- P5: scenarios (4) plus main menu.
+- P6: save/load (per-scenario slot, autosave plus manual, Resume/New game).
+- P7: Citadel repair.
+- Healing the wounded (home/hospital/homeless), fixed loss conditions, post-game menu.
+- **Filip:** 8-direction sprites plus walk/attack animations for units.
 
-**Do strojenia (placeholdery):** efekty zdarzeń, nagrody/kary celów, tempa leczenia, intensywność raidów,
-zimowa konsumpcja, częstotliwość celów/zdarzeń, pozycja labela piwa.
+**Needs tuning (placeholders):** event effects, objective rewards/penalties, healing rates, raid intensity,
+winter consumption, objective/event frequency, beer label position.
 
-**Możliwe dalej:** balans, więcej treści (typy wrogów/budynki), **finalna grafika izometryczna** (osobny
-milestone — tła/kafle/budynki), pełniejsze testy E2E.
+**Possible next steps:** balance, more content (enemy types/buildings), **final isometric art** (separate
+milestone, backgrounds/tiles/buildings), more complete end-to-end tests.
 
 ---
 
-## 20. Gdzie czego szukać (mapa plików)
+## 20. Where to find things (file map)
 
-| Obszar | Plik(i) |
+| Area | File(s) |
 |---|---|
-| Czas/pory dnia | `Core/DayNightCycle.cs`, `UI/DayProgressHUD.cs` |
-| Prędkość/pauza/zapis-button | `Core/GameSpeedController.cs` |
-| Pory roku | `Core/SeasonManager.cs`, `UI/SurvivalHUD.cs` |
-| Zima/odbudowa morale | `Core/SurvivalManager.cs` |
-| Zasoby | `Core/ResourceManager.cs` |
-| Produkcja/łańcuchy | `Production/ProductionBuilding.cs`, `Buildings/Editor/{Browar,Karczma,Piekarnia}Setup.cs` |
-| Budynki/stawianie | `Buildings/BuildingSystem.cs`, `Buildings/Building.cs`, `Buildings/BuildingData.cs` |
-| Populacja/osadnicy | `Core/PopulationManager.cs`, `Core/SettlerRegistry.cs`, `Buildings/WorkerSlots.cs` |
-| Morale/Karczma | `UI/KarczmaPanel.cs` |
-| Raidy | `Events/{RaidEvent,RaidConfig,RaidScheduler}.cs`, `Grid/WildernessTerrain.cs` |
-| Cytadela HP/naprawa | `Combat/Health.cs`, `UI/CitadelHealthBar.cs`, `UI/CitadelRepair.cs` |
-| Leczenie | `Core/HealingManager.cs`, `Buildings/HospitalBuilding.cs`, `UI/HealingDisplay.cs` |
-| Cele | `Core/ObjectiveManager.cs`, `Core/Objective.cs`, `UI/ObjectiveHUD.cs` |
-| Zdarzenia | `Events/GameEventSystem.cs`, `Events/BaseGameEvent.cs`, `Events/*Event.cs`, `Events/RandomEventScheduler.cs` |
-| Powiadomienia | `UI/NotificationBanner.cs`, `UI/ActiveEventHUD.cs` |
-| Zwycięstwo/przegrana | `Core/WinConditionManager.cs`, `UI/VictoryScreen.cs`, `UI/GameOverOverlay.cs` |
-| Scenariusze/menu | `Scenarios/{ScenarioData,ScenarioCatalog,ScenarioManager,ScenarioApplier}.cs`, `UI/MainMenuUI.cs` |
-| Zapis/wczytywanie | `Core/{SaveData,SaveSystem,SaveLoadManager}.cs` |
-| Jednostki/sprite'y (Filip) | `Units/{Unit,EnemyAI,UnitSpawner,UnitVisualSet}.cs`, `Resources/UnitVisuals/*` |
+| Time/time of day | `Core/DayNightCycle.cs`, `UI/DayProgressHUD.cs` |
+| Speed/pause/save button | `Core/GameSpeedController.cs` |
+| Seasons | `Core/SeasonManager.cs`, `UI/SurvivalHUD.cs` |
+| Winter/morale recovery | `Core/SurvivalManager.cs` |
+| Resources | `Core/ResourceManager.cs` |
+| Production/chains | `Production/ProductionBuilding.cs`, `Buildings/Editor/{Browar,Karczma,Piekarnia}Setup.cs` |
+| Buildings/placement | `Buildings/BuildingSystem.cs`, `Buildings/Building.cs`, `Buildings/BuildingData.cs` |
+| Population/settlers | `Core/PopulationManager.cs`, `Core/SettlerRegistry.cs`, `Buildings/WorkerSlots.cs` |
+| Morale/Tavern | `UI/KarczmaPanel.cs` |
+| Raids | `Events/{RaidEvent,RaidConfig,RaidScheduler}.cs`, `Grid/WildernessTerrain.cs` |
+| Citadel HP/repair | `Combat/Health.cs`, `UI/CitadelHealthBar.cs`, `UI/CitadelRepair.cs` |
+| Healing | `Core/HealingManager.cs`, `Buildings/HospitalBuilding.cs`, `UI/HealingDisplay.cs` |
+| Objectives | `Core/ObjectiveManager.cs`, `Core/Objective.cs`, `UI/ObjectiveHUD.cs` |
+| Events | `Events/GameEventSystem.cs`, `Events/BaseGameEvent.cs`, `Events/*Event.cs`, `Events/RandomEventScheduler.cs` |
+| Notifications | `UI/NotificationBanner.cs`, `UI/ActiveEventHUD.cs` |
+| Victory/loss | `Core/WinConditionManager.cs`, `UI/VictoryScreen.cs`, `UI/GameOverOverlay.cs` |
+| Scenarios/menu | `Scenarios/{ScenarioData,ScenarioCatalog,ScenarioManager,ScenarioApplier}.cs`, `UI/MainMenuUI.cs` |
+| Save/load | `Core/{SaveData,SaveSystem,SaveLoadManager}.cs` |
+| Units/sprites (Filip) | `Units/{Unit,EnemyAI,UnitSpawner,UnitVisualSet}.cs`, `Resources/UnitVisuals/*` |
 | Debug | `Units/DebugWinLoseInput.cs`, `Units/DebugP4Input.cs`, `docs/DEBUG-KEYS.md` |

@@ -1,78 +1,78 @@
-# 🛠️ MASTER SETUP — wszystko do zrobienia w Unity (jeden przebieg)
+# MASTER SETUP: everything to do in Unity (one pass)
 
-> Kompletna lista: każdy **asset do stworzenia**, **GameObject/komponent do dodania** i **pole do podpięcia**, żeby cały milestone Defense Loop działał i był gotowy do testów. Rób grupami 0→7. Testy per faza: `docs/UNITY-GUIDE.md` (sekcje A-K).
+> Complete list: every **asset to create**, **GameObject/component to add**, and **field to wire up** so the whole Defense Loop milestone works and is ready to test. Work through the groups 0 to 7. Per-phase tests: `docs/UNITY-GUIDE.md` (sections A-K).
 >
-> **Legenda:** ➕ stwórz · 🔧 dodaj komponent · 🔗 podepnij SerializeField · 🖱️ przycisk/onClick
-> Część (Phase 4/4.1/10) masz już zrobioną i przetestowaną — tu jest **wszystko**, żebyś mógł zweryfikować braki.
+> **Legend:** CREATE = create asset/object, COMPONENT = add component, WIRE = hook up a SerializeField, BUTTON = button/onClick.
+> Some of this (Phase 4/4.1/10) is already done and tested; this document lists **everything**, so you can check for gaps.
 
 ---
 
-## 0. NAJPIERW — kompilacja
-- [ ] Odśwież Unity, poczekaj na kompilację, **Console = 0 błędów**. (Naprawiony błąd `FlagPlacement.IsValidCell`.) Jeśli coś wyskoczy → wklej Claude'owi.
+## 0. FIRST: compilation
+- [ ] Refresh Unity, wait for compilation, **Console = 0 errors**. (Fixed the `FlagPlacement.IsValidCell` bug.) If anything shows up, paste it to Claude.
 
 ---
 
-## 1. Osadnicy (Phase 4.2) — fundament ruchu
-- [ ] ➕ Pusty GameObject **`SettlerRegistry`** → 🔧 `SettlerRegistry`
-  - 🔗 `Homeless Fallback Cell` = `(-1,-1)` (auto-środek) lub konkretna komórka
-  - 🔗 `Settlers Per Frame` = `6` · `Verbose Log` = ✓ (na testy)
-- [ ] Postaw min. **1 Dom** (`House.asset` istnieje) → spawnuje cywili.
+## 1. Settlers (Phase 4.2): movement foundation
+- [ ] CREATE an empty GameObject **`SettlerRegistry`**, add COMPONENT `SettlerRegistry`
+  - WIRE `Homeless Fallback Cell` = `(-1,-1)` (auto-center) or a specific cell
+  - WIRE `Settlers Per Frame` = `6`, `Verbose Log` = on (for testing)
+- [ ] Place at least **1 House** (`House.asset` exists), it spawns civilians.
 
 ## 2. Raid (Phase 5)
-- [ ] ➕ GameObject **`RaidConfig`** (lub na istniejącym managerze) → 🔧 `RaidConfig` (domyślne wartości OK)
-- [ ] 🖱️ Przycisk **„Wywołaj najazd"** — istnieje z Phase 1 (`RaidButtonHandler`); teraz odpala prawdziwy RaidEvent (nic nie zmieniasz).
-- [ ] ➕ GameObject **`FlagPlacement`** (singleton) → 🔧 `FlagPlacement` *(flaga rally; opcjonalnie `flagSprite`)*
-- [ ] *(opcjonalnie)* 🔧 `WarriorLabel` na prefab wojownika (L1/L2/L3) — albo pomiń, dorabia się sam przy spawnie.
+- [ ] CREATE GameObject **`RaidConfig`** (or add it to an existing manager), add COMPONENT `RaidConfig` (default values are fine)
+- [ ] BUTTON **"Trigger raid"** already exists from Phase 1 (`RaidButtonHandler`); it now fires a real RaidEvent (no changes needed).
+- [ ] CREATE GameObject **`FlagPlacement`** (singleton), add COMPONENT `FlagPlacement` *(rally flag; optionally set `flagSprite`)*
+- [ ] *(optional)* add COMPONENT `WarriorLabel` to the warrior prefab (L1/L2/L3), or skip it, it is added automatically on spawn.
 
-## 3. Cywile w raidzie (Phase 6)
-- [ ] ➕ GameObject **`CivilianRaidController`** → 🔧 `CivilianRaidController` (bez wiringu).
+## 3. Civilians during a raid (Phase 6)
+- [ ] CREATE GameObject **`CivilianRaidController`**, add COMPONENT `CivilianRaidController` (no wiring needed).
 
-## 4. Typy wrogów + auto-raid (Phase 8) — ⚠️ KLUCZOWE, bez tego raid = 1 fallback-wróg
-- [ ] ➕ Folder `Assets/Scripts/Units/Data/`, w nim **3 assety** (PPM → Create → **Citadel → Enemy Data**):
+## 4. Enemy types + auto-raid (Phase 8): CRITICAL, without this a raid is just 1 fallback enemy
+- [ ] CREATE folder `Assets/Scripts/Units/Data/`, and inside it **3 assets** (right click, Create, **Citadel > Enemy Data**):
 
-| pole | **Wilk** | **Łucznik** | **Miecznik** |
+| field | **Wolf** | **Archer** | **Swordsman** |
 |------|------|---------|------|
-| enemyName | Wilk | Łucznik | Miecznik |
-| label | wilk | łucznik | tank |
+| enemyName | Wilk | Lucznik | Miecznik |
+| label | wolf | archer | tank |
 | maxHP | 15 | 20 | 30 |
 | damage | 3 | 5 | 7 |
 | secondsPerCell | 0.4 | 0.6 | 0.8 |
 | attackInterval | 1 | 2 | 1.5 |
 | attackRange | 1 | 4 | 1 |
-| isRanged | ☐ | ☑ | ☐ |
-| color | czerwony | czerwony | czerwony |
-| shape | (inny) | (inny) | (inny) |
+| isRanged | off | on | off |
+| color | red | red | red |
+| shape | (distinct) | (distinct) | (distinct) |
 
-- [ ] Na komponencie **`RaidConfig`**:
-  - 🔗 `fallbackType` = `Wilk`
-  - 🔗 `mixSchedule` (Size=4): raid 1→{Wilk100} · raid 3→{Wilk60,Łucznik30,Miecznik10} · raid 5→{Wilk40,Łucznik35,Miecznik25} · raid 7→{Wilk25,Łucznik40,Miecznik35}
-- [ ] ➕ GameObject **`RaidScheduler`** (lub na obiekcie RaidConfig) → 🔧 `RaidScheduler` (graceDays=3, defaulty OK)
+- [ ] On the **`RaidConfig`** component:
+  - WIRE `fallbackType` = `Wilk`
+  - WIRE `mixSchedule` (Size = 4): raid 1 -> {Wilk 100}, raid 3 -> {Wilk 60, Lucznik 30, Miecznik 10}, raid 5 -> {Wilk 40, Lucznik 35, Miecznik 25}, raid 7 -> {Wilk 25, Lucznik 40, Miecznik 35}
+- [ ] CREATE GameObject **`RaidScheduler`** (or add it to the RaidConfig object), add COMPONENT `RaidScheduler` (graceDays = 3, defaults are fine)
 
-## 5. Ranged (Phase 9)
-- [ ] Działa od razu gdy Łucznik (z pkt. 4) ma `isRanged=true`.
-- [ ] *(opcjonalnie)* 🔗 `shotLineMaterial` (inaczej fallback) · `impactPrefab` (particle trafienia).
+## 5. Ranged combat (Phase 9)
+- [ ] Works automatically once the Archer (from step 4) has `isRanged = true`.
+- [ ] *(optional)* WIRE `shotLineMaterial` (otherwise a fallback is used), `impactPrefab` (hit particle effect).
 
-## 6. Trening (Phase 12) — w panelu Koszar (ten z Phase 4)
-- [ ] 🖱️ Dodaj przycisk **„Trenuj"** (obok Rekrutuj/Flaga) → 🔗 `BuildingPanelController.trainButton`
-- [ ] ➕ TMP koszt/poziom → 🔗 `trainCostText` (lub `trainingInfoText`)
-- [ ] ➕ UI **Image (Type=Filled)** pasek postępu → 🔗 `trainProgressFill`
-- [ ] 🖱️ Dodaj przycisk **„Flaga"** (z pkt. 2) → 🔗 `BuildingPanelController.flagButton` *(jeśli jeszcze nie ma)*
+## 6. Training (Phase 12): in the Barracks panel (the one from Phase 4)
+- [ ] BUTTON: add a **"Train"** button (next to Recruit/Flag), WIRE `BuildingPanelController.trainButton`
+- [ ] CREATE a TMP cost/level label, WIRE `trainCostText` (or `trainingInfoText`)
+- [ ] CREATE a UI **Image (Type = Filled)** progress bar, WIRE `trainProgressFill`
+- [ ] BUTTON: add a **"Flag"** button (from step 2), WIRE `BuildingPanelController.flagButton` *(if not already present)*
 
-## 7. UI raidu + Game Over (Phase 7) — UI-heavy
-- [ ] 🔧 `CitadelHealthBar` na GameObject **Cytadeli** → 🔗 `citadelHealth` (jej `Health`), `citadelTransform`, `citadelRenderer`, `offset≈(0,1.5,0)`
-- [ ] ➕ TMP liczniki (HUD, sibling HUDController) w `root` → 🔧 `RaidCounterDisplay` → 🔗 `label`+`root`
-- [ ] ➕ duży wyśrodkowany TMP w `root` → 🔧 `RaidWarningDisplay` → 🔗 `label`+`root`
-- [ ] 🔧 `RaidLogReporter` na managerze → 🔗 `citadelHealth`
-- [ ] ➕ fullscreen **Canvas** „GameOver": ciemne tło (Raycast Target ✓) + tekst + 2 przyciski
-  - 🔧 `GameOverPanel` → 🔗 `panelRoot`, `sceneLoader` · `menuSceneName="MainMenu"` (już w Build Settings)
-  - 🖱️ „Restart scenariusza" onClick → `GameOverPanel.OnClickRestart`
-  - 🖱️ „Powrót do menu" onClick → `GameOverPanel.OnClickMenu`
+## 7. Raid UI + Game Over (Phase 7): UI-heavy
+- [ ] add COMPONENT `CitadelHealthBar` to the **Citadel** GameObject, WIRE `citadelHealth` (its `Health`), `citadelTransform`, `citadelRenderer`, `offset ~ (0,1.5,0)`
+- [ ] CREATE TMP counters (HUD, sibling of HUDController) under `root`, add COMPONENT `RaidCounterDisplay`, WIRE `label` + `root`
+- [ ] CREATE a large centered TMP under `root`, add COMPONENT `RaidWarningDisplay`, WIRE `label` + `root`
+- [ ] add COMPONENT `RaidLogReporter` to the manager, WIRE `citadelHealth`
+- [ ] CREATE a fullscreen **Canvas** "GameOver": dark background (Raycast Target on) plus text plus 2 buttons
+  - add COMPONENT `GameOverPanel`, WIRE `panelRoot`, `sceneLoader`, `menuSceneName = "MainMenu"` (already in Build Settings)
+  - BUTTON "Restart scenario" onClick -> `GameOverPanel.OnClickRestart`
+  - BUTTON "Back to menu" onClick -> `GameOverPanel.OnClickMenu`
 
 ---
 
-## ✅ Gdy 0-7 gotowe → pełny test integracyjny
-Skróć do testów: `DayNightCycle.dayDuration/nightDuration` ~10s, `HealingManager.dayLengthSeconds` ~10s. Hot-keys: `1/2/3` spawn, `N` skok pory.
+## When 0-7 are done: full integration test
+Shorten these for testing: `DayNightCycle.dayDuration/nightDuration` to about 10s, `HealingManager.dayLengthSeconds` to about 10s. Hotkeys: `1/2/3` spawn, `N` skip time of day.
 
-Scenariusze (pełne w `docs/UNITY-GUIDE.md` Sekcja K): raid w dzień / w nocy / bez wojowników / z lvl3 / auto-raid po grace / Susza-lock; B1 placement; 30+ jednostek FPS≥30.
+Scenarios (full list in `docs/UNITY-GUIDE.md` section K): raid during the day / at night / with no warriors / with lvl3 warriors / auto-raid after the grace period / Drought-lock; B1 placement; 30+ units at FPS >= 30.
 
-**Minimum „grywalne"**: pkt 0 + 1 + 2 + 4 (assety!) → masz pełny raid z typami wrogów, wojownikami i flagą. Reszta (6,7,12) dokłada cywili, UI i trening.
+**Minimum "playable" set**: steps 0 + 1 + 2 + 4 (the assets!) gives you a full raid with enemy types, warriors, and the rally flag. The rest (6, 7, 12) adds civilians, UI, and training.
