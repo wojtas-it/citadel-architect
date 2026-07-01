@@ -4,6 +4,8 @@ Isometric (2:1) city-builder in Unity (C#) with a settlement defense layer (Defe
 
 Coursework project for "Game Development II" 2025/2026 - team: **Filip Wojtasinski (37747)**, **Piotr Mol (36395)**.
 
+![Main menu](screenshots/menu.png)
+
 ---
 
 ## Contribution
@@ -68,6 +70,19 @@ Rough code volume (`.cs` files, full history): Piotr's own commits added about 8
 - **Defense** - warriors defend; civilians hide or fight if no warriors are available; archers fire from range.
 - **Day/night cycle** - production halts at night; a raid can happen at any time.
 - **Raid UI + Game Over** - Citadel HP bar, counters, end screen.
+
+---
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Developed settlement](screenshots/settlement_developed.png) | ![Raid in progress](screenshots/invasion.png) |
+| A developed settlement in spring | A raid in progress - defending the Citadel |
+| ![Desert siege scenario](screenshots/desert.png) | ![Winter scenario](screenshots/winter.png) |
+| Desert siege scenario, with watchtowers | Winter scenario - food consumption increases |
+| ![Victory screen](screenshots/victory.png) | |
+| Victory after surviving the objective | |
 
 ---
 
