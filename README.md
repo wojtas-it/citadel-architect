@@ -10,21 +10,21 @@ Coursework project for "Game Development II" 2025/2026 - team: **Filip Wojtasins
 
 ## Contribution
 
-The project started from an Etap III prototype, designed and written entirely by me (Filip Wojtasinski): grid, building system, resources, population, first event (Drought). This prototype was committed into the shared team repo as the first commit (`12c2f4a`, authored under Piotr's account) and is identical in code content to the [`prototyp/`](prototyp/) folder in this repository.
-
-Further development (Defense Loop milestone, 2026-05-28 to 2026-06-11) was a joint effort. The full commit history is preserved in the original team repository, [piotrmol2002/tworzenie-gier-2026](https://github.com/piotrmol2002/tworzenie-gier-2026); this repository presents the same codebase with a small number of clean commits under my own account, plus documentation cleanup for a public portfolio.
+Team project built by two people.
 
 **Filip Wojtasinski:**
-- The base prototype (see above): grid, building, resources, population, first event.
-- Rewrote the main menu (`MainMenuUI.cs`) and the survival/consumption system (`SurvivalManager.cs`) from Piotr's original implementation, and made smaller fixes across several other core scripts (`WarriorAI.cs`, `GameSpeedController.cs`, `RaidEvent.cs`, `CameraController.cs`).
-- Added several new systems and UI: worker assignment (`WorkerSlots.cs`), the icon-based HUD (`ResourceBarHUD.cs`, `BuildBarHUD.cs`, `BuildingInfoPanel.cs`), the debug panel, the mission briefing and objective/raid progress bar, population growth, music playback (`MusicManager.cs`), and terrain backgrounds per scenario.
-- Art and audio: generated the large majority of the game's visual assets (338 image/sprite files across the project) using AI image-generation models, including the 8-direction unit sprites and walk/attack animations (via PixelLab), building and terrain art, and sourced/integrated the music.
-- General balance tuning and hands-on scene setup in the Unity editor (GameObject wiring, HUD layout, prefab configuration).
+- Grid, building system, resources, population, and the event system
+- Main menu and the survival/consumption system
+- Worker assignment, icon-based HUD, debug panel, mission briefing, objective/raid progress bar, population growth, music
+- Visual art (unit sprites and animations, building and terrain art) and audio
 
 **Piotr Mol:**
-- The raid and combat system, Barracks/Hospital, economy and production chains, save/load, scenarios, and project architecture documentation, with the support of automated development tooling.
-
-Rough code volume (`.cs` files, full history): Piotr's own commits added about 8,700 lines across 352 commits (~25 lines/commit, many of them small incremental or workflow-generated changes); my own commits added about 3,600 lines across 5 commits (~725 lines/commit) plus the ~3,200-line prototype baseline above (~6,800 lines total) - a comparable volume of code, produced in fewer, larger passes. Commit count alone is not a reliable measure of contribution here.
+- Raid and combat system
+- Barracks and Hospital
+- Economy and production chains
+- Save/load system
+- Scenarios
+- Project architecture documentation
 
 ---
 
