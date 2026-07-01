@@ -154,5 +154,3 @@ At dawn: resolves active objectives (success grants a reward, missing the deadli
 5. `Core/DayNightCycle.cs` - the game's rhythm and the event pattern.
 6. `Events/BaseGameEvent.cs` -> `GameEventSystem.cs` -> `RaidEvent.cs` - Strategy and raids.
 7. `Core/SaveLoadManager.cs` - how the whole state is tied together.
-
-Also see **`docs/PRZEGLAD-GRY.md`** section 20 for a map from "which mechanic" to "which file".
