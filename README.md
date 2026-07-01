@@ -1,79 +1,97 @@
 # Citadel Architect
 
-Izometryczny (2:1) city-builder w Unity (C#) z warstwą **obrony osady** (Defense Loop): budujesz osadę na siatce, zarządzasz osadnikami i łańcuchami produkcji, a w nocy/podczas najazdów bronisz Cytadeli.
+Isometric (2:1) city-builder in Unity (C#) with a settlement defense layer (Defense Loop): build a settlement on a grid, manage settlers and production chains, and defend the Citadel at night and during raids.
 
-Projekt zaliczeniowy „Tworzenie gier II" 2025/2026 — zespół: **Filip Wojtasiński (37747)**, **Piotr Mól (36395)**.
+Coursework project for "Game Development II" 2025/2026 - team: **Filip Wojtasinski (37747)**, **Piotr Mol (36395)**.
 
 ---
 
-## 🛠️ Środowisko / jak uruchomić
+## Contribution
+
+The project started from an Etap III prototype, designed and written entirely by me (Filip Wojtasinski): grid, building system, resources, population, first event (Drought). This prototype was committed into the shared team repo as the first commit (`12c2f4a`, authored under Piotr's account) and is identical in code content to the [`prototyp/`](prototyp/) folder in this repository.
+
+Further development (Defense Loop milestone, 2026-05-28 to 2026-06-11) was a joint effort. The full commit history is preserved in the original team repository, [piotrmol2002/tworzenie-gier-2026](https://github.com/piotrmol2002/tworzenie-gier-2026); this repository presents the same codebase with a small number of clean commits under my own account, plus documentation cleanup for a public portfolio.
+
+**Filip Wojtasinski:**
+- The base prototype (see above): grid, building, resources, population, first event.
+- Rewrote the main menu (`MainMenuUI.cs`) and the survival/consumption system (`SurvivalManager.cs`) from Piotr's original implementation, and made smaller fixes across several other core scripts (`WarriorAI.cs`, `GameSpeedController.cs`, `RaidEvent.cs`, `CameraController.cs`).
+- Added several new systems and UI: worker assignment (`WorkerSlots.cs`), the icon-based HUD (`ResourceBarHUD.cs`, `BuildBarHUD.cs`, `BuildingInfoPanel.cs`), the debug panel, the mission briefing and objective/raid progress bar, population growth, music playback (`MusicManager.cs`), and terrain backgrounds per scenario.
+- Art and audio: generated the large majority of the game's visual assets (338 image/sprite files across the project) using AI image-generation models, including the 8-direction unit sprites and walk/attack animations (via PixelLab), building and terrain art, and sourced/integrated the music.
+- General balance tuning and hands-on scene setup in the Unity editor (GameObject wiring, HUD layout, prefab configuration).
+
+**Piotr Mol:**
+- The raid and combat system, Barracks/Hospital, economy and production chains, save/load, scenarios, and project architecture documentation, with the support of automated development tooling.
+
+Rough code volume (`.cs` files, full history): Piotr's own commits added about 8,700 lines across 352 commits (~25 lines/commit, many of them small incremental or workflow-generated changes); my own commits added about 3,600 lines across 5 commits (~725 lines/commit) plus the ~3,200-line prototype baseline above (~6,800 lines total) - a comparable volume of code, produced in fewer, larger passes. Commit count alone is not a reliable measure of contribution here.
+
+---
+
+## Environment / how to run
 
 | | |
 |---|---|
-| **Silnik** | Unity **6000.2.7f2** (Unity 6) — dokładnie ta wersja (patrz `ProjectSettings/ProjectVersion.txt`) |
-| **Język** | C# (klasyczny MonoBehaviour, bez ECS/DOTS) |
-| **Render** | 2D, izometria 2:1 |
-| **Platforma dev** | Windows (projekt powstał na Win 11) |
+| **Engine** | Unity **6000.2.7f2** (Unity 6) - this exact version (see `ProjectSettings/ProjectVersion.txt`) |
+| **Language** | C# (classic MonoBehaviour, no ECS/DOTS) |
+| **Rendering** | 2D, 2:1 isometric |
+| **Dev platform** | Windows (project built on Win 11) |
 
-### Kroki
-1. Zainstaluj **Unity Hub** + edytor **6000.2.7f2** (Unity 6). Inna wersja może wymusić upgrade projektu.
-2. W Unity Hub → **Add** → wskaż katalog repo (ten z folderami `Assets/`, `ProjectSettings/`, `Packages/`).
-3. Otwórz projekt. Unity samo odbuduje folder `Library/` (nie ma go w repo — jest w `.gitignore`).
-4. Otwórz scenę **`Assets/Scenes/GameScene.unity`**.
-5. Naciśnij **Play**.
-   - Pierwszy krok w grze: postaw **Cytadelę** (ghost preview, lewy klik). Potem z menu budowania stawiaj Dom / Pole Zboża / Tartak / Kamieniołom / Koszary / Szpital.
+### Steps
+1. Install **Unity Hub** + editor **6000.2.7f2** (Unity 6). A different version may force a project upgrade.
+2. In Unity Hub, click **Add** and point it at the repo directory (the one with the `Assets/`, `ProjectSettings/`, `Packages/` folders).
+3. Open the project. Unity will rebuild the `Library/` folder itself (not included in the repo; it is in `.gitignore`).
+4. Open the scene **`Assets/Scenes/GameScene.unity`**.
+5. Press **Play**.
+   - First step in the game: place the **Citadel** (ghost preview, left click). Then use the build menu to place House / Wheat Field / Sawmill / Quarry / Barracks / Hospital.
 
-> Jeśli teksty TMP są niewidoczne: **Window → TextMeshPro → Import TMP Essential Resources**.
+> If TMP text is invisible: **Window -> TextMeshPro -> Import TMP Essential Resources**.
 
-### Sterowanie (skrót)
-- **Lewy klik** — postaw budynek (w trybie stawiania) / zaznacz postawiony budynek (panel).
-- **Prawy klik** — anuluj stawianie / usuń budynek / skasuj flagę rally.
-- Klik **Koszary** → panel: *Rekrutuj* wojownika, *Trenuj*, *Flaga* (rally).
-- Klik budynek produkcyjny → panel: **+/−** przypisz pracowników (produkcja skaluje się z liczbą).
-- Przycisk **„Wywołaj najazd"** — ręczny raid. **„Wywołaj suszę"** — zdarzenie Susza.
-- Debug: **1/2/3** spawn Cywil/Wojownik/Wróg pod myszą · **N** przeskocz porę dnia.
+### Controls (quick reference)
+- **Left click** - place a building (while in placement mode) / select a placed building (opens panel).
+- **Right click** - cancel placement / remove building / clear rally flag.
+- Click **Barracks** to open panel: *Recruit* a warrior, *Train*, *Flag* (rally point).
+- Click a production building to open panel: **+/-** assign workers (production scales with worker count).
+- **"Trigger raid"** button - manual raid. **"Trigger drought"** button - Drought event.
+- Debug: **1/2/3** spawn Civilian/Warrior/Enemy under the mouse cursor; **N** skip to the next time of day.
 
-### Narzędzie szybkiej konfiguracji sceny
-`Tools → Citadel → Setup Defense Loop` — jednym kliknięciem tworzy assety wrogów (EnemyData) + managery + UI raidu. Szczegóły: `docs/AUTOSETUP-README.md`.
-
----
-
-## 🎮 Co jest w grze (milestone „Defense Loop")
-
-- **Osadnicy fizyczni** — chodzą dom↔praca; rano do pracy, noc do domów (spanie), bezdomni tracą morale.
-- **Ekonomia** — ręczne przypisywanie pracowników (skaluje produkcję); łańcuch zasobów; Dom = miejsca mieszkalne.
-- **Koszary** — rekrutacja wojowników, **trening** (poziomy 1-3 za chleb), **flaga rally** (kierowanie obroną).
-- **Szpital** — leczenie rannych (nikt nie ginie na stałe; dom 2 dni / Szpital 1 dzień).
-- **Najazdy** — 3 typy wrogów (Wilk / Łucznik / Miecznik), budżet rosnący z czasem, auto-trigger; wrogowie atakują Cytadelę.
-- **Obrona** — wojownicy bronią; cywile chowają się lub bronią gdy brak wojowników; łucznicy strzelają z dystansu.
-- **Cykl dzień/noc** — produkcja stoi w nocy; raid możliwy o każdej porze.
-- **UI raidu + Game Over** — pasek HP Cytadeli, liczniki, ekran końca.
+### Quick scene setup tool
+`Tools -> Citadel -> Setup Defense Loop` - one click creates enemy assets (EnemyData), managers, and raid UI. Details: `docs/AUTOSETUP-README.md`.
 
 ---
 
-## 📁 Struktura
+## What is in the game (Defense Loop milestone)
+
+- **Physical settlers** - walk between home and work; morning to work, night to home (sleep); homeless settlers lose morale.
+- **Economy** - manual worker assignment (scales production); resource chain; House = housing capacity.
+- **Barracks** - warrior recruitment, **training** (levels 1-3, costs bread), **rally flag** (directs the defense).
+- **Hospital** - heals the wounded (no permanent deaths; home = 2 days, Hospital = 1 day).
+- **Raids** - 3 enemy types (Wolf / Archer / Swordsman), budget grows over time, auto-triggered; enemies attack the Citadel.
+- **Defense** - warriors defend; civilians hide or fight if no warriors are available; archers fire from range.
+- **Day/night cycle** - production halts at night; a raid can happen at any time.
+- **Raid UI + Game Over** - Citadel HP bar, counters, end screen.
+
+---
+
+## Structure
 
 ```
 Assets/Scripts/
-├── Buildings/    budynki, WorkerSlots (praca), Koszary/Szpital, panele
+├── Buildings/    buildings, WorkerSlots (jobs), Barracks/Hospital, panels
 ├── Combat/       IDamageable, Health, RangedAttack
-├── Core/         managery: Population, DayNightCycle, Healing, SettlerRegistry, GameManager, SceneLoader
+├── Core/         managers: Population, DayNightCycle, Healing, SettlerRegistry, GameManager, SceneLoader
 ├── Events/       GameEventSystem (Strategy), Drought/Raid, RaidConfig, RaidScheduler
-├── Grid/         GridManager (siatka + occupancy)
+├── Grid/         GridManager (grid + occupancy)
 ├── Pathfinding/  Pathfinder (A*)
 ├── Production/   ProductionBuilding
-├── UI/           HUD, paski HP, panele raidu, Game Over
-├── Units/        Unit + Civilian/Warrior/Enemy, AI, spawner, flaga rally
+├── UI/           HUD, HP bars, raid panels, Game Over
+├── Units/        Unit + Civilian/Warrior/Enemy, AI, spawner, rally flag
 └── Editor/       DefenseLoopSetup (Tools menu)
 ```
 
-## 📚 Dokumentacja w repo
-- `docs/CHANGELOG.md` — pełny changelog milestone (47 nowych + 9 zmienionych skryptów).
-- `docs/CHANGELOG-DIFFS.md` — surowy diff zmienionych plików.
-- `docs/UNITY-GUIDE.md` / `docs/UNITY-SETUP-MASTER.md` — setup sceny + scenariusze testowe.
-- `.planning/` — artefakty planistyczne (roadmap, fazy, konteksty).
+## Documentation in this repo
+- `docs/CHANGELOG.md` - full milestone changelog (47 new + 9 modified scripts).
+- `docs/UNITY-GUIDE.md` / `docs/UNITY-SETUP-MASTER.md` - scene setup and test scenarios.
 
 ---
 
-## ⚠️ Stan
-Rdzeń gry (budowanie, ekonomia osadników, dzień/noc, raid, walka, obrona) przetestowany i działa. Część elementów (typy wrogów w mixie, ranged, trening, Game Over UI) jest **code-complete** i wymaga dograń/testów w scenie — patrz `docs/UNITY-GUIDE.md`. Balans liczb (HP/dmg/koszty) jest na wartościach placeholder, wystawiony jako SerializeField do strojenia.
+## Status
+The core game loop (building, settler economy, day/night, raids, combat, defense) is tested and working. Some elements (enemy type mix, ranged combat, training, Game Over UI) are **code-complete** and need in-scene wiring/testing; see `docs/UNITY-GUIDE.md`. Number balance (HP/damage/costs) uses placeholder values, exposed as SerializeFields for tuning.
