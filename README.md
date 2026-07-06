@@ -4,7 +4,7 @@ Isometric (2:1) city-builder in Unity (C#) with a settlement defense layer (Defe
 
 Coursework project for "Game Development II" 2025/2026 - team: **Filip Wojtasinski (37747)**, **Piotr Mol (36395)**.
 
-![Main menu](screenshots/menu.png)
+![Main menu](screenshots/menu.jpg)
 
 ---
 
@@ -77,11 +77,11 @@ Team project built by two people.
 
 | | |
 |---|---|
-| ![Developed settlement](screenshots/settlement_developed.png) | ![Raid in progress](screenshots/invasion.png) |
+| ![Developed settlement](screenshots/settlement_developed.jpg) | ![Raid in progress](screenshots/invasion.jpg) |
 | A developed settlement in spring | A raid in progress - defending the Citadel |
-| ![Desert siege scenario](screenshots/desert.png) | ![Winter scenario](screenshots/winter.png) |
+| ![Desert siege scenario](screenshots/desert.jpg) | ![Winter scenario](screenshots/winter.jpg) |
 | Desert siege scenario, with watchtowers | Winter scenario - food consumption increases |
-| ![Victory screen](screenshots/victory.png) | |
+| ![Victory screen](screenshots/victory.jpg) | |
 | Victory after surviving the objective | |
 
 ---
@@ -115,3 +115,7 @@ The core game loop (building, settler economy, day/night, raids, combat, defense
 
 ## License
 This is a coursework and personal portfolio project, shared for review purposes - not licensed for reuse or redistribution. Third-party assets (fonts, sprite packs, etc.) remain the property of their respective owners.
+
+## More
+
+Portfolio: [wojtas.it](https://wojtas.it)
